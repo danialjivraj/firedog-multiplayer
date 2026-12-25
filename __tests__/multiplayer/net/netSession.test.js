@@ -8,6 +8,7 @@ import {
     CLOSE_HOST_LEFT,
     CLOSE_HOST_LOST,
     CLOSE_KICKED,
+    CLOSING_MESSAGE,
     CODE_MESSAGE,
     DROP_MESSAGE,
     ERROR_TOO_MANY_CODES,
@@ -946,6 +947,59 @@ describe('NetSession: a connection that drops', () => {
         expect(session.reconnects).toBe(1);
         expect(events.at(-1)).toBe('reconnected');
         expect(session.closedReason).toBeNull();
+    });
+
+    describe('told by the server why it closes this game (a proxy on the way can lose the close code)', () => {
+        const told = [
+            ['playing', CLOSE_HOST_LEFT, ClosedReason.HOST_LEFT],
+            ['map', CLOSE_HOST_LEFT, ClosedReason.HOST_LEFT],
+            ['lobby', CLOSE_HOST_LEFT, ClosedReason.HOST_LEFT],
+            ['playing', CLOSE_HOST_LOST, ClosedReason.HOST_LOST],
+            ['lobby', CLOSE_KICKED, ClosedReason.KICKED],
+            ['playing', CLOSE_DROPPED, ClosedReason.DROPPED],
+        ];
+
+        it.each(told)('%s, told %s: leaves by itself, reported as %s, and never reconnects', async (phase, code, reason) => {
+            const { session, room, events } = await inGame(phase);
+            room.serverSends(CLOSING_MESSAGE, { code });
+            expect(room.leave).toHaveBeenCalled();
+            expect(session.closedReason).toBe(reason);
+            expect(session.inLobby).toBe(false);
+            expect(events).toContain('closed');
+            expect(events).not.toContain('reconnecting');
+        });
+
+        it.each(told)('%s, told %s: the close coming first, as a dropped connection, is still reported as %s', async (phase, code, reason) => {
+            const { session, room, events } = await inGame(phase);
+            room.leave.mockImplementation(() => new Promise(() => {}));
+            room.serverSends(CLOSING_MESSAGE, { code });
+            room.serverState(two(phase));
+            expect(room.reconnection.enabled).toBe(false);
+            room.serverDrops(1006);
+            expect(session.reconnecting).toBe(false);
+            expect(session.closedReason).toBe(reason);
+            expect(events).not.toContain('reconnecting');
+        });
+
+        it('a code it does not close with, or none, is not heard', async () => {
+            const { session, room } = await inGame('playing');
+            for (const info of [{ code: 4000 }, { code: 1006 }, { code: '4201' }, {}, null]) room.serverSends(CLOSING_MESSAGE, info);
+            expect(room.leave).not.toHaveBeenCalled();
+            expect(room.reconnection.enabled).toBe(true);
+            room.serverDrops(1006);
+            expect(session.reconnecting).toBe(true);
+        });
+
+        it('the next lobby starts afresh: its own drop is a lost connection', async () => {
+            const { sdk, session, room } = await inGame('playing');
+            room.serverSends(CLOSING_MESSAGE, { code: CLOSE_HOST_LEFT });
+            const next = new FakeRoom('room2', 'guest');
+            sdk.next = next;
+            await session.joinLobby('room2', { name: 'Ember' });
+            next.serverState(two('lobby'));
+            next.serverDrops(1006);
+            expect(session.closedReason).toBe(ClosedReason.LOST);
+        });
     });
 
     it('a server quiet for a moment is asked whether it is there, once a while; anything it says counts as an answer', async () => {

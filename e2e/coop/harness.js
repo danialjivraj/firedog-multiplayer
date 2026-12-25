@@ -51,15 +51,63 @@ async function startServer(port, log) {
     return { stop: () => child.kill() };
 }
 
+// Like a proxy that ends the connection before a close from the server reaches the browser, which
+// then reports 1006 (a dropped connection) whatever code the server closed with. Render's does.
+function closeCutter(client) {
+    let head = Buffer.alloc(0);
+    let mode = 'head';
+    let rest = Buffer.alloc(0);
+    return (d) => {
+        if (mode === 'plain') return client.write(d);
+        if (mode === 'cut') return;
+        if (mode === 'head') {
+            head = Buffer.concat([head, d]);
+            const end = head.indexOf('\r\n\r\n');
+            if (end < 0) return;
+            mode = head.subarray(0, 12).toString('latin1') === 'HTTP/1.1 101' ? 'ws' : 'plain';
+            client.write(head.subarray(0, end + 4));
+            d = head.subarray(end + 4);
+            head = null;
+            if (mode === 'plain') return d.length && client.write(d);
+        }
+        rest = Buffer.concat([rest, d]);
+        while (rest.length >= 2) {
+            let length = rest[1] & 0x7f;
+            let at = 2;
+            if (length === 126) {
+                if (rest.length < 4) return;
+                length = rest.readUInt16BE(2);
+                at = 4;
+            } else if (length === 127) {
+                if (rest.length < 10) return;
+                length = Number(rest.readBigUInt64BE(2));
+                at = 10;
+            }
+            if (rest[1] & 0x80) at += 4;
+            if (rest.length < at + length) return;
+            const frame = rest.subarray(0, at + length);
+            rest = rest.subarray(at + length);
+            if ((frame[0] & 0x0f) === 0x8) {
+                mode = 'cut';
+                client.end();
+                return;
+            }
+            client.write(frame);
+        }
+    };
+}
+
 function relay(listenPort, serverPort, name, log) {
     const pairs = new Set();
     let dead = false;
+    let losesCloses = false;
     const server = net.createServer((client) => {
         const upstream = net.connect(serverPort, '127.0.0.1');
         const pair = { client, upstream };
         pairs.add(pair);
+        const toClient = losesCloses ? closeCutter(client) : (d) => client.write(d);
         client.on('data', (d) => { if (!dead) upstream.write(d); });
-        upstream.on('data', (d) => { if (!dead) client.write(d); });
+        upstream.on('data', (d) => { if (!dead) toClient(d); });
         const end = () => {
             if (dead) return;
             client.destroy();
@@ -80,6 +128,8 @@ function relay(listenPort, serverPort, name, log) {
         port: listenPort,
         kill() { dead = true; log(`  (${name}'s network is dead)`); },
         revive() { dead = false; closeAll(); log(`  (${name}'s network is back)`); },
+        // for connections made from now on
+        loseCloses(on) { losesCloses = on; log(`  (${name}'s connections ${on ? 'lose' : 'keep'} the server's close codes)`); },
         close() { server.close(); closeAll(); },
     };
 }

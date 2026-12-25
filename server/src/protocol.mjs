@@ -1,7 +1,7 @@
 // Shared with the game: game/multiplayer/net/protocol.js has the same values (test/protocol.test.mjs checks).
 
 // Raise on any message change: lobbies only list and accept players on the same version.
-export const PROTOCOL_VERSION = 15;
+export const PROTOCOL_VERSION = 16;
 
 export const ROOM_NAME = 'firedog';
 export const LOBBY_ROOM_NAME = 'lobby';
@@ -76,6 +76,12 @@ export const CLOSE_KICKED = 4203;
 // While playing: the host's game gave up on a silent guest (SILENT_GIVE_UP_MS in coopSession.js).
 export const DROP_MESSAGE = 'drop';
 export const CLOSE_DROPPED = 4204;
+
+// Just before the server closes a player with CLOSE_HOST_LEFT, CLOSE_HOST_LOST, CLOSE_KICKED or
+// CLOSE_DROPPED: { code }. A proxy on the way can lose the close code (the browser then sees 1006, a
+// dropped connection), so the game takes the code from this and leaves by itself.
+export const CLOSING_MESSAGE = 'closing';
+export const CLOSING_CODES = Object.freeze([CLOSE_HOST_LEFT, CLOSE_HOST_LOST, CLOSE_KICKED, CLOSE_DROPPED]);
 
 // The host's difficulty for the session: for lives and the power up and down rates, an index into
 // LIVES_OPTIONS / SPAWN_OPTIONS (config/difficultySettings.js). A change unreadies the guest.

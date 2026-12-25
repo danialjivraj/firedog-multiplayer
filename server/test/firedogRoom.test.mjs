@@ -7,6 +7,7 @@ import {
     CLOSE_HOST_LEFT,
     CLOSE_HOST_LOST,
     CLOSE_KICKED,
+    CLOSING_MESSAGE,
     CODE_ALPHABET,
     CODE_LENGTH,
     CODE_MESSAGE,
@@ -32,7 +33,7 @@ import {
     WORLD_MESSAGE,
     WRONG_CODES_PER_MINUTE,
 } from '../src/protocol.mjs';
-import { FiredogRoom, PEER_MESSAGES_PER_SECOND, RULES_MESSAGES_PER_SECOND } from '../src/firedogRoom.mjs';
+import { CLOSING_GRACE_MS, FiredogRoom, PEER_MESSAGES_PER_SECOND, RULES_MESSAGES_PER_SECOND } from '../src/firedogRoom.mjs';
 
 let srv;
 before(async () => { srv = await startTestServer(); });
@@ -1098,5 +1099,130 @@ describe('a connection that drops once the game has started', () => {
         for (let i = 0; i < 20; i++) host.send(PING_MESSAGE);
         await sleep(200);
         assert.ok(received(host, PONG_MESSAGE).length <= 6, `${received(host, PONG_MESSAGE).length} answers`);
+    });
+});
+
+describe('a player the server closes is told why first (a proxy on the way can lose the close code)', () => {
+    const closing = (room) => received(room, CLOSING_MESSAGE);
+    const lobbyGone = (room) => waitFor(() => !matchMaker.getLocalRoomById(room.roomId), 'the lobby gone');
+    async function graceOf(ms, body) {
+        const was = FiredogRoom.closingGraceMs;
+        FiredogRoom.closingGraceMs = ms;
+        try { await body(); } finally { FiredogRoom.closingGraceMs = was; }
+    }
+    async function playing() {
+        const { host, guest } = await onMapScreen();
+        host.send('play', 'Map1');
+        await waitFor(() => stateOf(host).phase === 'playing' && stateOf(guest).phase === 'playing', 'playing');
+        return { host, guest };
+    }
+
+    it(`gives a game ${CLOSING_GRACE_MS} ms to leave by itself`, () => {
+        assert.equal(FiredogRoom.closingGraceMs, CLOSING_GRACE_MS);
+        assert.ok(CLOSING_GRACE_MS >= 1000 && CLOSING_GRACE_MS <= 5000);
+    });
+
+    it('the host leaving: the guest is told CLOSE_HOST_LEFT while still connected, and nobody else gets in meanwhile', async () => {
+        const host = await srv.host();
+        const guest = await srv.guest(host.roomId);
+        await waitFor(() => players(guest).length === 2, 'both players');
+
+        await host.leave();
+        await waitFor(() => closing(guest).length === 1, 'the guest told');
+        assert.deepEqual(closing(guest), [{ code: CLOSE_HOST_LEFT }]);
+        assert.equal(guest.left, null);
+        await assert.rejects(srv.guest(host.roomId, { name: 'Late' }), /locked|not found/);
+
+        await guest.leave();
+        await lobbyGone(host);
+    });
+
+    it('the same once started, on the map screen or in a map', async () => {
+        for (const reach of [onMapScreen, playing]) {
+            const { host, guest } = await reach();
+            await host.leave();
+            await waitFor(() => closing(guest).length === 1, 'the guest told');
+            assert.deepEqual(closing(guest), [{ code: CLOSE_HOST_LEFT }]);
+            assert.equal(guest.left, null);
+            await guest.leave();
+            await lobbyGone(host);
+        }
+    });
+
+    it("the host's connection dropping: CLOSE_HOST_LOST", async () => {
+        const host = await srv.host();
+        const guest = await srv.guest(host.roomId);
+        await waitFor(() => players(guest).length === 2, 'both players');
+        dropConnection(host);
+        await waitFor(() => closing(guest).length === 1, 'the guest told');
+        assert.deepEqual(closing(guest), [{ code: CLOSE_HOST_LOST }]);
+    });
+
+    it('a game that does not leave is closed with the code once the time is up', async () => {
+        await graceOf(150, async () => {
+            const host = await srv.host();
+            const guest = await srv.guest(host.roomId);
+            await waitFor(() => players(guest).length === 2, 'both players');
+            await host.leave();
+            await waitFor(() => guest.left !== null, 'the guest closed');
+            assert.equal(guest.left, CLOSE_HOST_LEFT);
+            assert.deepEqual(closing(guest), [{ code: CLOSE_HOST_LEFT }]);
+            await lobbyGone(host);
+        });
+    });
+
+    it('taken out by the host: told CLOSE_KICKED, and the host cannot start meanwhile', async () => {
+        const host = await srv.host();
+        const guest = await srv.guest(host.roomId);
+        guest.send('ready', true);
+        await waitFor(() => players(host).length === 2 && players(host).every((p) => p.ready), 'the guest ready');
+
+        host.send(KICK_MESSAGE);
+        await waitFor(() => closing(guest).length === 1, 'the guest told');
+        assert.deepEqual(closing(guest), [{ code: CLOSE_KICKED }]);
+        host.send('start');
+        await sleep(100);
+        assert.equal(stateOf(host).phase, 'lobby');
+        assert.deepEqual(received(guest, 'start'), []);
+
+        await guest.leave();
+        await waitFor(() => players(host).length === 1, 'the guest gone');
+        assert.deepEqual(lostMessages(host), []);
+        assert.equal(host.left, null);
+    });
+
+    it("dropped by the host's game: told CLOSE_DROPPED, and the lobby waits for another", async () => {
+        const { host, guest } = await playing();
+        host.send(DROP_MESSAGE);
+        await waitFor(() => closing(guest).length === 1, 'the guest told');
+        assert.deepEqual(closing(guest), [{ code: CLOSE_DROPPED }]);
+        await guest.leave();
+        await waitFor(() => players(host).length === 1 && stateOf(host).phase === 'lobby', 'the lobby waiting again');
+        assert.deepEqual(lostMessages(host), []);
+    });
+
+    it('a guest away when the host leaves is told once it is back', async () => {
+        const { host, guest } = await playing();
+        Object.assign(guest.reconnection, { enabled: true, minUptime: 0, delay: 400, minDelay: 400, maxDelay: 400 });
+        let back = false;
+        guest.onReconnect(() => { back = true; });
+        dropConnection(guest);
+        await waitFor(() => stateOf(host).players[guest.sessionId]?.away === true, 'the guest away');
+
+        await host.leave();
+        await waitFor(() => back, 'the guest back');
+        await waitFor(() => closing(guest).length === 1, 'the guest told');
+        assert.deepEqual(closing(guest), [{ code: CLOSE_HOST_LEFT }]);
+        await guest.leave();
+        await lobbyGone(host);
+    });
+
+    it('a player leaving while the lobby closes keeps no seat', async () => {
+        const { host, guest } = await playing();
+        await host.leave();
+        await waitFor(() => closing(guest).length === 1, 'the guest told');
+        Object.assign(guest.reconnection, { enabled: true, minUptime: 0, delay: 20, minDelay: 20, maxDelay: 50 });
+        dropConnection(guest);
+        await lobbyGone(host);
     });
 });

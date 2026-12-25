@@ -1,11 +1,12 @@
 import { randomInt } from 'node:crypto';
-import { Room, ServerError } from '@colyseus/core';
+import { ErrorCode, Room, ServerError } from '@colyseus/core';
 import { LobbyPlayer, LobbyState } from './lobbyState.mjs';
 import {
     CLOSE_DROPPED,
     CLOSE_HOST_LEFT,
     CLOSE_HOST_LOST,
     CLOSE_KICKED,
+    CLOSING_MESSAGE,
     CODE_ALPHABET,
     CODE_LENGTH,
     CODE_MESSAGE,
@@ -49,6 +50,8 @@ export const PEER_MESSAGES_PER_SECOND = PEER_SEND_HZ * 3;
 export const NODE_MESSAGES_PER_SECOND = 30;
 export const RULES_MESSAGES_PER_SECOND = 20;
 export const PINGS_PER_SECOND = 5;
+// A player told it is closed (CLOSING_MESSAGE) leaves by itself; this long after, it is closed anyway.
+export const CLOSING_GRACE_MS = 2000;
 
 // A Firedog lobby: the host and at most one guest, from waiting (lobby) to the map screen (map)
 // to a map (playing), and back to the map screen after each.
@@ -58,13 +61,15 @@ export const PINGS_PER_SECOND = 5;
 // 'mapScreen' { cleared } (the host, a map over), 'drop' (the host gave up on a silent guest),
 // 'p' 'w' 'h' (passed on), 'ping'.
 // To players: 'start', 'play' { mapId, round }, 'mapScreen' { cleared }, 'p' 'w' 'h' unchanged,
-// 'lost' { id } (to the host, before a dropped guest goes), 'pong'.
+// 'lost' { id } (to the host, before a dropped guest goes), 'closing' { code } (before the server
+// closes a player), 'pong'.
 // The host leaving closes the lobby; the guest leaving opens it again. Once the game has started a
 // dropped player keeps their seat RECONNECT_SECONDS, and the state says what they missed.
 export class FiredogRoom extends Room {
     maxClients = MAX_PLAYERS;
-    // tests shorten it
+    // tests shorten them
     static reconnectSeconds = RECONNECT_SECONDS;
+    static closingGraceMs = CLOSING_GRACE_MS;
 
     static async onAuth(_token, options) {
         if (options?.protocol !== PROTOCOL_VERSION) {
@@ -85,6 +90,7 @@ export class FiredogRoom extends Room {
         this.state.round = 0;
         this.wrongCodes = [];
         this.kicked = new Set();
+        this.closingCode = 0;
 
         this.onMessage('ready', (client, ready) => this.setReady(client, ready));
         this.onMessage(RULES_MESSAGE, (client, rules) => this.setRules(client, rules));
@@ -107,6 +113,7 @@ export class FiredogRoom extends Room {
     }
 
     onJoin(client, options = {}) {
+        if (this.closingCode) throw new ServerError(ErrorCode.MATCHMAKE_INVALID_ROOM_ID, 'Lobby not found: its host has left.');
         const isHost = !this.state.hostId;
         if (!isHost && cleanBuild(options.build) !== this.build) {
             throw new ServerError(ERROR_WRONG_VERSION, 'This lobby is for a different version of Firedog.');
@@ -129,6 +136,7 @@ export class FiredogRoom extends Room {
     onDrop(client, code) {
         const player = this.state.players.get(client.sessionId);
         if (!player || this.state.phase === Phase.LOBBY || !isLostCode(code) || this.kicked.has(client.sessionId)) return;
+        if (this.closingCode) return;
         player.away = true;
         this.allowReconnection(client, FiredogRoom.reconnectSeconds).catch(() => {});
     }
@@ -136,6 +144,8 @@ export class FiredogRoom extends Room {
     onReconnect(client) {
         const player = this.state.players.get(client.sessionId);
         if (player) player.away = false;
+        // away when the host left, so it missed being told
+        if (this.closingCode) client.send(CLOSING_MESSAGE, { code: this.closingCode });
     }
 
     anyoneAway() {
@@ -153,10 +163,11 @@ export class FiredogRoom extends Room {
             this.broadcast(PLAYER_LOST_MESSAGE, { id: client.sessionId }, { except: client });
         }
         this.state.players.delete(client.sessionId);
+        if (this.closingCode) return;
 
         if (client.sessionId === this.state.hostId) {
             this.state.hostId = '';
-            this.disconnect(lost ? CLOSE_HOST_LOST : CLOSE_HOST_LEFT);
+            this.closeLobby(lost ? CLOSE_HOST_LOST : CLOSE_HOST_LEFT);
             return;
         }
 
@@ -165,6 +176,19 @@ export class FiredogRoom extends Room {
             await this.unlock();
         }
         this.updateListing();
+    }
+
+    // Locked at once: nobody joins it meanwhile, and the lobby list no longer shows it.
+    closeLobby(code) {
+        this.closingCode = code;
+        this.lock().catch(() => {});
+        this.broadcast(CLOSING_MESSAGE, { code });
+        this.clock.setTimeout(() => this.disconnect(code), FiredogRoom.closingGraceMs);
+    }
+
+    closePlayer(client, code) {
+        client.send(CLOSING_MESSAGE, { code });
+        this.clock.setTimeout(() => client.leave(code), FiredogRoom.closingGraceMs);
     }
 
     isHost(client) {
@@ -224,7 +248,7 @@ export class FiredogRoom extends Room {
         const guest = this.clients.find((other) => other.sessionId !== this.state.hostId);
         if (!guest || this.kicked.has(guest.sessionId)) return;
         this.kicked.add(guest.sessionId);
-        guest.leave(CLOSE_KICKED);
+        this.closePlayer(guest, CLOSE_KICKED);
     }
 
     drop(client) {
@@ -233,11 +257,11 @@ export class FiredogRoom extends Room {
         const guest = this.clients.find((other) => other.sessionId !== this.state.hostId);
         if (!guest || this.kicked.has(guest.sessionId)) return;
         this.kicked.add(guest.sessionId);
-        guest.leave(CLOSE_DROPPED);
+        this.closePlayer(guest, CLOSE_DROPPED);
     }
 
     canStart() {
-        if (this.state.phase !== Phase.LOBBY || this.state.players.size !== MAX_PLAYERS) return false;
+        if (this.state.phase !== Phase.LOBBY || this.state.players.size !== MAX_PLAYERS || this.kicked.size) return false;
         let everyoneReady = true;
         this.state.players.forEach((player) => { if (!player.ready) everyoneReady = false; });
         return everyoneReady;
@@ -271,7 +295,7 @@ export class FiredogRoom extends Room {
 
     playMap(client, mapId) {
         if (!this.isHost(client) || this.state.phase !== Phase.MAP) return;
-        if (this.state.players.size !== MAX_PLAYERS || this.anyoneAway()) return;
+        if (this.state.players.size !== MAX_PLAYERS || this.anyoneAway() || this.kicked.size) return;
         const nodesList = [];
         this.state.players.forEach((player) => nodesList.push(player.nodes));
         if (!openToAll(nodesList, MAP_IDS.indexOf(mapId))) return;

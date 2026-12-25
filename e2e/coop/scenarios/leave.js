@@ -1,7 +1,7 @@
 // A player leaving mid-map: the run is over for the other one too, who goes back to the lobby.
 'use strict';
 
-const PARTS = ['menu', 'closed', 'end'];
+const PARTS = ['menu', 'closed', 'end', 'hostmenu', 'proxy'];
 const ONLY = (process.argv.find((arg) => arg.startsWith('--only=')) ?? '').slice('--only='.length);
 const RUN_OVER = 'The co-op run is over.';
 const LOOK = `(() => {
@@ -35,7 +35,11 @@ module.exports = {
             h.check(`${label}: the run is over for the ${who} too, and its game says why`,
                 !!over && over.coop.notices.includes(`${why}\n${RUN_OVER}`) && over.coop.held && over.players.length === 1,
                 over && { notices: over.coop.notices, held: over.coop.held, players: over.players.length });
-            if (!over) return null;
+            if (!over) {
+                const s = await h.state(win);
+                h.record(`${label}: instead the ${who}'s game shows`, { notices: s.coop.notices, hold: s.coop.hold });
+                return null;
+            }
             const t1 = (await h.state(win)).time;
             await h.sleep(500);
             const t2 = (await h.state(win)).time;
@@ -51,6 +55,43 @@ module.exports = {
             h.check(`${label}: ...and the ${who} sees it (the menu fully shown a second on)`, look.root?.opacity === '1' && look.panel?.opacity === '1' && look.panel?.visibility === 'visible', look);
             await h.shot(win, `leave-${label.replace(/\W+/g, '-')}-back`);
             return { view: back, state: s };
+        }
+
+        async function hostLeavesByMenu(label) {
+            const { host, guest } = await playing(label);
+            await h.press(host, 'Escape');
+            await h.waitFor(host, (v) => v.panel === 'Paused', 'the host paused', 4000);
+            await h.choose(host, 'Back to Main Menu');
+            const left = await h.waitFor(host, (v) => v.panel === 'Main Menu', 'the host on the main menu', 8000);
+            const hs = await h.state(host);
+            h.check(`${label}: the host who left is on the main menu at once, out of the shared game and the lobby`,
+                left.panel === 'Main Menu' && !hs.coop.active && !hs.coop.inLobby && !hs.coop.runOver,
+                { active: hs.coop.active, inLobby: hs.coop.inLobby });
+            const back = await stays(guest, 'guest', 'Dan left the game.', 'Join a Lobby', label);
+            if (back) h.check(`${label}: the host's lobby closed with it: none listed`, back.view.lobbies.length === 0, { lobbies: back.view.lobbies });
+            const errors = [...h.errorsOf(host), ...h.errorsOf(guest)];
+            h.check(`${label}: no errors on either game`, errors.length === 0, errors.slice(0, 5));
+        }
+
+        async function hostCloses(label) {
+            const { host, guest } = await playing(label);
+            const hostErrors = h.errorsOf(host);
+            host.close();
+            const back = await stays(guest, 'guest', 'Dan left the game.', 'Join a Lobby', label);
+            if (back) h.check(`${label}: the host's lobby closed with it: none listed`, back.view.lobbies.length === 0, { lobbies: back.view.lobbies });
+            const errors = [...hostErrors, ...h.errorsOf(guest)];
+            h.check(`${label}: no errors on either game`, errors.length === 0, errors.slice(0, 5));
+        }
+
+        async function guestLeavesByMenu(label) {
+            const { host, guest } = await playing(label);
+            await h.press(guest, 'Escape');
+            await h.waitFor(guest, (v) => v.panel === 'Paused', 'the guest paused', 4000);
+            await h.choose(guest, 'Back to Main Menu');
+            await h.waitFor(guest, (v) => v.panel === 'Main Menu', 'the guest on the main menu', 8000);
+            await stays(host, 'host', 'Pyro left the game.', 'Lobby', label);
+            const errors = [...h.errorsOf(host), ...h.errorsOf(guest)];
+            h.check(`${label}: no errors on either game`, errors.length === 0, errors.slice(0, 5));
         }
 
         if (want('menu')) {
@@ -92,14 +133,18 @@ module.exports = {
             h.check('menu: no errors on either game', errors.length === 0, errors.slice(0, 5));
         }
 
-        if (want('closed')) {
-            const { host, guest } = await playing('closed');
-            const hostErrors = h.errorsOf(host);
-            host.close();
-            const back = await stays(guest, 'guest', 'Dan left the game.', 'Join a Lobby', 'closed');
-            if (back) h.check("closed: the host's lobby closed with it: none listed", back.view.lobbies.length === 0, { lobbies: back.view.lobbies });
-            const errors = [...hostErrors, ...h.errorsOf(guest)];
-            h.check('closed: no errors on either game', errors.length === 0, errors.slice(0, 5));
+        if (want('closed')) await hostCloses('closed');
+        if (want('hostmenu')) await hostLeavesByMenu('hostmenu');
+
+        if (want('proxy')) {
+            for (const r of Object.values(h.relays)) r.loseCloses(true);
+            try {
+                await hostLeavesByMenu('proxy, host menu');
+                await hostCloses('proxy, host closed');
+                await guestLeavesByMenu('proxy, guest menu');
+            } finally {
+                for (const r of Object.values(h.relays)) r.loseCloses(false);
+            }
         }
 
         if (want('end')) {

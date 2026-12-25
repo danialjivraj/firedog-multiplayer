@@ -2,11 +2,21 @@
 'use strict';
 
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+const PROXY = process.argv.includes('--proxy');
 
 module.exports = {
     name: 'codes',
     title: 'join codes, and the host removing the guest',
     async run(h) {
+        if (!PROXY) return this.play(h);
+        for (const r of Object.values(h.relays)) r.loseCloses(true);
+        try {
+            await this.play(h);
+        } finally {
+            for (const r of Object.values(h.relays)) r.loseCloses(false);
+        }
+    },
+    async play(h) {
         const { host, guest } = await h.fresh('codes');
         await h.online(host, 'Dan', h.relays.host.port);
         await h.press(host, 'Down');

@@ -9,6 +9,8 @@ import {
     CLOSE_HOST_LEFT,
     CLOSE_HOST_LOST,
     CLOSE_KICKED,
+    CLOSING_CODES,
+    CLOSING_MESSAGE,
     CODE_MESSAGE,
     DEFAULT_MAP_ID,
     DEFAULT_NODES,
@@ -128,6 +130,13 @@ function reconnectOnceStarted(room) {
 const defaultNow = () => (typeof performance !== 'undefined' && typeof performance.now === 'function' ? performance.now() : Date.now());
 
 const CLOSE_CONSENTED = 4000;
+const CLOSED_BY_CODE = Object.freeze({
+    [CLOSE_HOST_LEFT]: ClosedReason.HOST_LEFT,
+    [CLOSE_HOST_LOST]: ClosedReason.HOST_LOST,
+    [CLOSE_KICKED]: ClosedReason.KICKED,
+    [CLOSE_DROPPED]: ClosedReason.DROPPED,
+    [CLOSE_CONSENTED]: ClosedReason.LEFT,
+});
 
 export function describeNetError(error, serverUrl) {
     const message = String(error?.message ?? error ?? '');
@@ -182,6 +191,7 @@ export class NetSession {
         this.reconnecting = false;
         this.reconnects = 0;
         this._awaySince = null;
+        this._closingCode = null;
         this._resetWatch();
 
         this.busy = false;
@@ -356,6 +366,7 @@ export class NetSession {
     _attach(room) {
         this.room = room;
         this.lobby = null;
+        this._closingCode = null;
         reconnectOnceStarted(room);
         this._leaveWithPage();
         const heard = () => {
@@ -367,12 +378,22 @@ export class NetSession {
             if (this.room !== room || typeof info?.id !== 'string') return;
             this.lostPlayers.add(info.id);
         });
+        // The close that follows may come as a dropped connection (a proxy on the way): it is not one.
+        room.onMessage(CLOSING_MESSAGE, (info) => {
+            heard();
+            if (this.room !== room || !CLOSING_CODES.includes(info?.code)) return;
+            this._closingCode = info.code;
+            stopReconnecting(room);
+            leaveRoom(room);
+        });
         room.onStateChange((state) => {
             if (this.room !== room) return;
             heard();
             this.lobby = this._snapshot(room, state);
             // before the start the server keeps no seat, so a drop closes the room
-            if (room.reconnection && typeof room.reconnection === 'object') room.reconnection.enabled = this.lobby.phase !== Phase.LOBBY;
+            if (room.reconnection && typeof room.reconnection === 'object') {
+                room.reconnection.enabled = this.lobby.phase !== Phase.LOBBY && this._closingCode === null;
+            }
             if (!this.lobby.partner?.away) this._awaySince = null;
             else if (this._awaySince === null) this._awaySince = this._now();
             this.emit('lobby');
@@ -417,13 +438,9 @@ export class NetSession {
             this.lobby = null;
             this.reconnecting = false;
             this.closedReason = this._gaveUp ? ClosedReason.LOST
-                : code === CLOSE_HOST_LEFT ? ClosedReason.HOST_LEFT
-                    : code === CLOSE_HOST_LOST ? ClosedReason.HOST_LOST
-                        : code === CLOSE_KICKED ? ClosedReason.KICKED
-                            : code === CLOSE_DROPPED ? ClosedReason.DROPPED
-                                : code === CLOSE_CONSENTED ? ClosedReason.LEFT
-                                    : ClosedReason.LOST;
+                : CLOSED_BY_CODE[this._closingCode ?? code] ?? ClosedReason.LOST;
             this._gaveUp = false;
+            this._closingCode = null;
             this._updateLobbies();
             this.emit('closed');
         });
