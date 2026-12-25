@@ -1,0 +1,25 @@
+{
+  "name": "firedog-server",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Firedog online co-op server: lobbies for two players (Colyseus).",
+  "type": "module",
+  "main": "src/index.mjs",
+  "scripts": {
+    "start": "node src/index.mjs",
+    "test": "node --test --test-concurrency=1 \"test/**/*.test.mjs\"",
+    "vendor-sdk": "node scripts/vendorSdk.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@colyseus/core": "0.18.30",
+    "@colyseus/schema": "5.0.53",
+    "@colyseus/ws-transport": "0.18.5"
+  },
+  "devDependencies": {
+    "@colyseus/sdk": "0.18.10"
+  },
+  "license": "UNLICENSED"
+}

@@ -1,0 +1,53 @@
+{
+  "name": "firedog",
+  "version": "2.0.0",
+  "description": "2d game",
+  "main": "electron-main.js",
+  "scripts": {
+    "start": "electron .",
+    "package": "electron-builder",
+    "test": "jest",
+    "server": "npm --prefix server start",
+    "e2e:coop": "node e2e/coop/launch.js",
+    "ab:singleplayer": "node e2e/singleplayer/ab.js"
+  },
+  "author": "Danial Jivraj",
+  "license": "UNLICENSED",
+  "devDependencies": {
+    "@babel/core": "^7.27.1",
+    "@babel/preset-env": "^7.27.1",
+    "babel-jest": "^29.7.0",
+    "electron": "^30.0.3",
+    "electron-builder": "^24.13.3",
+    "jest": "^29.7.0",
+    "jest-environment-jsdom": "^29.7.0"
+  },
+  "jest": {
+    "testEnvironment": "jsdom",
+    "moduleFileExtensions": [
+      "js",
+      "json"
+    ],
+    "transform": {
+      "^.+\\.js$": "babel-jest"
+    },
+    "testMatch": [
+      "**/__tests__/**/*.test.js"
+    ]
+  },
+  "build": {
+    "appId": "com.danialjivraj.firedog",
+    "productName": "Firedog",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "**/*",
+      "!server{,/**/*}",
+      "!e2e{,/**/*}"
+    ],
+    "win": {
+      "icon": "./game/assets/icons/firedogHeadIcon.ico"
+    }
+  }
+}

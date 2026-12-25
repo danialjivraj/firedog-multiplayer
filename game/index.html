@@ -1,0 +1,1514 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Firedog</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Love+Ya+Like+A+Sister&family=Pangolin&display=swap"
+        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Gloria+Hallelujah&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" href="assets/howToPlay.png">
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="menu/dom/menu.css">
+</head>
+
+<body>
+<div id="loading-screen">
+    <canvas id="loading-sprite" width="100" height="92"></canvas>
+    <div id="loading-text">Loading</div>
+    <div id="loading-bar-container">
+        <div id="loading-bar"></div>
+    </div>
+    <div id="loading-percent">0%</div>
+</div>
+<canvas id="canvas1"></canvas>
+<!-- audio -->
+<!-- menu audio -->
+<audio id="criminalitySoundtrack" src="assets/audio/menu/criminalitySoundtrack.mp3"></audio>
+<audio id="shinySkinRizzSound" src="assets/audio/menu/shinySkinRizzSound.mp3" preload="auto"></audio>
+<audio id="optionSelectedSound" src="assets/audio/menu/optionSelectedSound.mp3"></audio>
+<audio id="optionHoveredSound" src="assets/audio/menu/optionHoveredSound.mp3"></audio>
+<audio id="mapOpening" src="assets/audio/menu/mapOpening.mp3"></audio>
+<audio id="enemyLoreOpenBookSound" src="assets/audio/menu/enemyLoreOpenBookSound.mp3"></audio>
+<audio id="enemyLoreCloseBookSound" src="assets/audio/menu/enemyLoreCloseBookSound.mp3"></audio>
+<audio id="bookFlipBackwardSound" src="assets/audio/menu/bookFlipBackwardSound.mp3"></audio>
+<audio id="bookFlipForwardSound" src="assets/audio/menu/bookFlipForwardSound.mp3"></audio>
+<audio id="enemyLoreSwitchTabSound" src="assets/audio/menu/enemyLoreSwitchTabSound.mp3"></audio>
+<audio id="purchaseCompletedSound" src="assets/audio/menu/purchaseCompletedSound.mp3" preload="auto"></audio>
+<!-- cutscene audio -->
+    <!-- background audio -->
+    <audio id="cracklingMountainCampfirewithRelaxingRiver" src="assets/audio/cutscenes/background/cracklingMountainCampfirewithRelaxingRiver.mp3" preload="auto"></audio>
+    <audio id="onTheBeachAtDusk" src="assets/audio/cutscenes/background/onTheBeachAtDusk.mp3" preload="auto"></audio>
+    <audio id="exaleDeskant" src="assets/audio/cutscenes/background/exaleDeskant.mp3" preload="auto"></audio>
+    <audio id="inTheFuture" src="assets/audio/cutscenes/background/inTheFuture.mp3" preload="auto"></audio>
+    <audio id="planetsParalysis" src="assets/audio/cutscenes/background/planetsParalysis.mp3" preload="auto"></audio>
+    <audio id="iSawSomethingAgain" src="assets/audio/cutscenes/background/iSawSomethingAgain.mp3" preload="auto"></audio>
+    <audio id="ohNo" src="assets/audio/cutscenes/background/ohNo.mp3" preload="auto"></audio>
+    <audio id="thePowerOfDarkness" src="assets/audio/cutscenes/background/thePowerOfDarkness.mp3" preload="auto"></audio>
+    <audio id="downADarkPath" src="assets/audio/cutscenes/background/downADarkPath.mp3" preload="auto"></audio>
+    <audio id="blizzardWindFireplace" src="assets/audio/cutscenes/background/blizzardWindFireplace.mp3" preload="auto"></audio>
+    <audio id="echoesOfTime" src="assets/audio/cutscenes/background/echoesOfTime.mp3" preload="auto"></audio>
+    <audio id="windBreezeSound" src="assets/audio/cutscenes/background/windBreezeSound.mp3" preload="auto"></audio>
+    <audio id="birdsChirping" src="assets/audio/cutscenes/background/birdsChirping.mp3" preload="auto"></audio>
+    <audio id="submarineSonarUnderwaterSound" src="assets/audio/cutscenes/background/submarineSonarUnderwaterSound.mp3" preload="auto"></audio>
+    <audio id="crypticTokenDarkAmbienceSound" src="assets/audio/cutscenes/background/crypticTokenDarkAmbienceSound.mp3" preload="auto"></audio>
+    <audio id="unboundPurpose" src="assets/audio/cutscenes/background/unboundPurpose.mp3" preload="auto"></audio>
+    <audio id="bubblingVolcanoLavaSound" src="assets/audio/cutscenes/background/bubblingVolcanoLavaSound.mp3" preload="auto"></audio>
+    <audio id="groundShakingSound" src="assets/audio/cutscenes/background/groundShakingSound.mp3" preload="auto"></audio>
+    <audio id="gta4Theme" src="assets/audio/cutscenes/background/gta4Theme.mp3" preload="auto"></audio>
+    <audio id="darkTensionRisingSound" src="assets/audio/cutscenes/background/darkTensionRisingSound.mp3" preload="auto"></audio>
+    <audio id="tundraSuite" src="assets/audio/cutscenes/background/tundraSuite.mp3" preload="auto"></audio>
+    <audio id="portalTremorSound" src="assets/audio/cutscenes/background/portalTremorSound.mp3" preload="auto"></audio>
+    <audio id="hidingInTheDarkSuspense" src="assets/audio/cutscenes/background/hidingInTheDarkSuspense.mp3" preload="auto"></audio>
+    <audio id="portalHummingSound" src="assets/audio/cutscenes/background/portalHummingSound.mp3" preload="auto"></audio>
+    <audio id="insideGlassChamberBubbleSound" src="assets/audio/cutscenes/background/insideGlassChamberBubbleSound.mp3" preload="auto"></audio>
+    <!-- sfx audio -->
+    <audio id="cashOut" src="assets/audio/cutscenes/sfx/cashOut.mp3" preload="auto"></audio>
+    <audio id="doorOpening" src="assets/audio/cutscenes/sfx/doorOpening.mp3" preload="auto"></audio>
+    <audio id="battleStarting" src="assets/audio/cutscenes/sfx/battleStarting.mp3" preload="auto"></audio>
+    <audio id="submarineDoorOpening" src="assets/audio/cutscenes/sfx/submarineDoorOpening.mp3" preload="auto"></audio>
+    <audio id="slashSound" src="assets/audio/cutscenes/sfx/slashSound.mp3" preload="auto"></audio>
+    <audio id="walkingCutsceneSound" src="assets/audio/cutscenes/sfx/walkingCutsceneSound.mp3" preload="auto"></audio>
+    <audio id="dreamSound" src="assets/audio/cutscenes/sfx/dreamSound.mp3" preload="auto"></audio>
+    <audio id="flashbackStart" src="assets/audio/cutscenes/sfx/flashbackStart.mp3" preload="auto"></audio>
+    <audio id="flashbackEnd" src="assets/audio/cutscenes/sfx/flashbackEnd.mp3" preload="auto"></audio>
+    <audio id="insertingCrypticToken" src="assets/audio/cutscenes/sfx/insertingCrypticToken.mp3" preload="auto"></audio>
+    <audio id="cutsceneMapOpening" src="assets/audio/cutscenes/sfx/cutsceneMapOpening.mp3" preload="auto"></audio>
+    <audio id="waterSplashSound" src="assets/audio/cutscenes/sfx/waterSplashSound.mp3" preload="auto"></audio>
+    <audio id="sorcererEnteringMindSound" src="assets/audio/cutscenes/sfx/sorcererEnteringMindSound.mp3" preload="auto"></audio>
+    <audio id="sorcererTeleportBackSound" src="assets/audio/cutscenes/sfx/sorcererTeleportBackSound.mp3" preload="auto"></audio>
+    <audio id="sorcererWaterSpellSound" src="assets/audio/cutscenes/sfx/sorcererWaterSpellSound.mp3" preload="auto"></audio>
+    <audio id="sorcererDoubleJumpSpellSound" src="assets/audio/cutscenes/sfx/sorcererDoubleJumpSpellSound.mp3" preload="auto"></audio>
+    <audio id="submarineRevving" src="assets/audio/cutscenes/sfx/submarineRevving.mp3" preload="auto"></audio>
+    <audio id="tremorSound" src="assets/audio/cutscenes/sfx/tremorSound.mp3" preload="auto"></audio>
+    <audio id="insidePortalSound" src="assets/audio/cutscenes/sfx/insidePortalSound.mp3" preload="auto"></audio>
+    <audio id="fallingOutOfPortalSound" src="assets/audio/cutscenes/sfx/fallingOutOfPortalSound.mp3" preload="auto"></audio>
+    <audio id="touchingPortalSound" src="assets/audio/cutscenes/sfx/touchingPortalSound.mp3" preload="auto"></audio>
+    <audio id="ntharaxExplosionSound" src="assets/audio/cutscenes/sfx/ntharaxExplosionSound.mp3" preload="auto"></audio>
+    <audio id="ntharaxGrowl" src="assets/audio/cutscenes/sfx/ntharaxGrowl.mp3" preload="auto"></audio>
+    <!-- dialogue audio -->
+    <audio id="8bit1" src="assets/audio/cutscenes/dialogueSound/8bit1.mp3" preload="auto"></audio>
+    <audio id="8bit2" src="assets/audio/cutscenes/dialogueSound/8bit2.mp3" preload="auto"></audio>
+<!-- ingame audio -->
+<!-- map soundtracks -->
+    <!-- record -->
+    <audio id="newRecordSound" src="assets/audio/mapSoundtrack/newRecordSound.mp3" preload="auto" ></audio>
+    <!-- map1 -->
+    <audio id="map1Soundtrack" src="assets/audio/mapSoundtrack/map1Soundtrack.mp3" preload="auto" ></audio>
+    <!-- map2 -->
+    <audio id="map2Soundtrack" src="assets/audio/mapSoundtrack/map2Soundtrack.mp3" preload="auto"></audio>
+    <!-- map3 -->
+    <audio id="map3Soundtrack" src="assets/audio/mapSoundtrack/map3Soundtrack.mp3" preload="auto"></audio>
+    <audio id="timeTicking1Sound" src="assets/audio/mapSoundtrack/timeTicking1Sound.mp3" preload="auto"></audio>
+    <audio id="timeTicking2Sound" src="assets/audio/mapSoundtrack/timeTicking2Sound.mp3" preload="auto"></audio>
+    <!-- map4 -->
+    <audio id="map4Soundtrack" src="assets/audio/mapSoundtrack/map4Soundtrack.mp3" preload="auto"></audio>
+    <!-- map5 -->
+    <audio id="map5Soundtrack" src="assets/audio/mapSoundtrack/map5Soundtrack.mp3" preload="auto"></audio>
+    <audio id="rainSound" src="assets/audio/mapSoundtrack/rainSound.mp3" preload="auto"></audio>
+    <!-- map6 -->
+    <audio id="map6Soundtrack" src="assets/audio/mapSoundtrack/map6Soundtrack.mp3" preload="auto"></audio>
+    <!-- map7 -->
+    <audio id="map7Soundtrack" src="assets/audio/mapSoundtrack/map7Soundtrack.mp3" preload="auto"></audio>
+    <audio id="elyvorgBattleTheme" src="assets/audio/mapSoundtrack/elyvorgBattleTheme.mp3" preload="auto"></audio>
+    <!-- bonusMap1 -->
+    <audio id="bonusMap1Soundtrack" src="assets/audio/mapSoundtrack/bonusMap1Soundtrack.mp3" preload="auto"></audio>
+    <audio id="glacikalBattleTheme" src="assets/audio/mapSoundtrack/glacikalBattleTheme.mp3" preload="auto"></audio>
+    <!-- bonusMap2 -->
+    <audio id="bonusMap2Soundtrack" src="assets/audio/mapSoundtrack/bonusMap2Soundtrack.mp3" preload="auto"></audio>
+    <!-- bonusMap3 -->
+    <audio id="bonusMap3Soundtrack" src="assets/audio/mapSoundtrack/bonusMap3Soundtrack.mp3" preload="auto"></audio>
+    <audio id="ntharaxBattleTheme" src="assets/audio/mapSoundtrack/ntharaxBattleTheme.mp3" preload="auto"></audio>
+<!-- powerup/down audio -->
+<audio id="healthLiveSound" src="assets/audio/powerUpAndDown/healthLiveSound.mp3" preload="auto"></audio>
+<audio id="coinSound" src="assets/audio/powerUpAndDown/coinSound.mp3" preload="auto"></audio>
+<audio id="bluePotionSound" src="assets/audio/powerUpAndDown/bluePotionSound.mp3" preload="auto"></audio>
+<audio id="bluePotionSound2" src="assets/audio/powerUpAndDown/bluePotionSound2.mp3" preload="auto"></audio>
+<audio id="redPotionSound" src="assets/audio/powerUpAndDown/redPotionSound.mp3" preload="auto"></audio>
+<audio id="hourglassSound" src="assets/audio/powerUpAndDown/hourglassSound.mp3" preload="auto"></audio>
+<audio id="oxygenTankSound" src="assets/audio/powerUpAndDown/oxygenTankSound.mp3" preload="auto"></audio>
+<audio id="darkHoleLaughSound" src="assets/audio/powerUpAndDown/darkHoleLaughSound.mp3" preload="auto"></audio>
+<audio id="cauldronSoundEffect" src="assets/audio/powerUpAndDown/cauldronSoundEffect.mp3" preload="auto"></audio>
+<audio id="drinkSoundEffect" src="assets/audio/powerUpAndDown/drinkSoundEffect.mp3" preload="auto"></audio>
+<audio id="statusConfusedSound" src="assets/audio/powerUpAndDown/statusConfusedSound.mp3" preload="auto"></audio>
+<audio id="deadSkullLaugh" src="assets/audio/powerUpAndDown/deadSkullLaugh.mp3" preload="auto"></audio>
+<audio id="carbonDioxideTankSound" src="assets/audio/powerUpAndDown/carbonDioxideTankSound.mp3" preload="auto"></audio>
+<!-- player audio -->
+<audio id="bluePotionEnergyGoingUp" src="assets/audio/player/bluePotionEnergyGoingUp.mp3" preload="auto"></audio>
+<audio id="rollingSFX" src="assets/audio/player/rollingSFX.mp3" preload="auto"></audio>
+<audio id="rollingUnderwaterSFX" src="assets/audio/player/rollingUnderwaterSFX.mp3" preload="auto"></audio>
+<audio id="fireballSFX" src="assets/audio/player/fireballSFX.mp3" preload="auto"></audio>
+<audio id="fireballRedPotionActiveSFX" src="assets/audio/player/fireballRedPotionActiveSFX.mp3" preload="auto"></audio>
+<audio id="fireballUnderwaterSFX" src="assets/audio/player/fireballUnderwaterSFX.mp3" preload="auto"></audio>
+<audio id="fireballUnderwaterRedPotionSFX" src="assets/audio/player/fireballUnderwaterRedPotionSFX.mp3" preload="auto"></audio>
+<audio id="divingSFX" src="assets/audio/player/divingSFX.mp3" preload="auto"></audio>
+<audio id="runningSFX1" src="assets/audio/player/runningSFX1.mp3" preload="auto"></audio>
+<audio id="runningSFX2" src="assets/audio/player/runningSFX2.mp3" preload="auto"></audio>
+<audio id="jumpSFX" src="assets/audio/player/jumpSFX.mp3" preload="auto"></audio>
+<audio id="fallingSFX" src="assets/audio/player/fallingSFX.mp3" preload="auto"></audio>
+<audio id="deathFall" src="assets/audio/player/deathFall.mp3" preload="auto"></audio>
+<audio id="gettingHit" src="assets/audio/player/gettingHit.mp3" preload="auto"></audio>
+<audio id="energyExhaustedSound" src="assets/audio/player/energyExhaustedSound.mp3" preload="auto"></audio>
+<audio id="stunnedSound" src="assets/audio/player/stunnedSound.mp3" preload="auto"></audio>
+<audio id="invisibleInSFX" src="assets/audio/player/invisibleInSFX.mp3" preload="auto"></audio>
+<audio id="invisibleOutSFX" src="assets/audio/player/invisibleOutSFX.mp3" preload="auto"></audio>
+<audio id="dash1" src="assets/audio/player/dash1.mp3" preload="auto"></audio>
+<audio id="dash2" src="assets/audio/player/dash2.mp3" preload="auto"></audio>
+<audio id="barkSound" src="assets/audio/player/barkSound.mp3" preload="auto"></audio>
+<audio id="frozenSound" src="assets/audio/player/frozenSound.mp3" preload="auto"></audio>
+<!-- collision audio -->
+<audio id="poofSound" src="assets/audio/collision/poofSound.mp3" preload="auto"></audio>
+<audio id="explosionCollision" src="assets/audio/collision/explosionCollision.mp3" preload="auto"></audio>
+<audio id="darkExplosionCollisionSound" src="assets/audio/collision/darkExplosionCollisionSound.mp3" preload="auto"></audio>
+<audio id="bloodSound" src="assets/audio/collision/bloodSound.mp3" preload="auto"></audio>
+<audio id="slugExplosion" src="assets/audio/collision/slugExplosion.mp3" preload="auto"></audio>
+<audio id="fireballExplosionSound" src="assets/audio/collision/fireballExplosionSound.mp3" preload="auto"></audio>
+<audio id="elyvorg_electricity_wheel_collision_sound" src="assets/audio/collision/elyvorg_electricity_wheel_collision_sound.mp3" preload="auto"></audio>
+<audio id="elyvorg_meteor_in_contact_sound" src="assets/audio/collision/elyvorg_meteor_in_contact_sound.mp3" preload="auto"></audio>
+<audio id="elyvorg_meteor_in_contact_with_ground_sound" src="assets/audio/collision/elyvorg_meteor_in_contact_with_ground_sound.mp3" preload="auto"></audio>
+<audio id="poisonDropCollisionSound" src="assets/audio/collision/poisonDropCollisionSound.mp3" preload="auto"></audio>
+<audio id="breakingIceNoDamageSound" src="assets/audio/collision/breakingIceNoDamageSound.mp3" preload="auto"></audio>
+<audio id="galacticSpikeCollisionSound" src="assets/audio/collision/galacticSpikeCollisionSound.mp3" preload="auto"></audio>
+<audio id="ntharaxTentacleCollisionSound" src="assets/audio/collision/ntharaxTentacleCollisionSound.mp3" preload="auto"></audio>
+<audio id="ntharaxKamehamehaCollisionSound" src="assets/audio/collision/ntharaxKamehamehaCollisionSound.mp3" preload="auto"></audio>
+<audio id="ntharaxSplitBeamCollisionSound" src="assets/audio/collision/ntharaxSplitBeamCollisionSound.mp3" preload="auto"></audio>
+<!-- enemy audio -->
+    <!-- elyvorg audio -->
+    <audio id="elyvorg_laser_attack_sound" src="assets/audio/enemies/0elyvorg/elyvorg_laser_attack_sound.mp3" preload="auto"></audio>
+    <audio id="elyvorg_meteor_attack_sound" src="assets/audio/enemies/0elyvorg/elyvorg_meteor_attack_sound.mp3" preload="auto"></audio>
+    <audio id="elyvorg_meteor_falling_sound" src="assets/audio/enemies/0elyvorg/elyvorg_meteor_falling_sound.mp3" preload="auto"></audio>
+    <audio id="elyvorg_ghost_attack_sound" src="assets/audio/enemies/0elyvorg/elyvorg_ghost_attack_sound.mp3" preload="auto"></audio>
+    <audio id="elyvorg_shield_up_sound" src="assets/audio/enemies/0elyvorg/elyvorg_shield_up_sound.mp3" preload="auto"></audio>
+    <audio id="elyvorg_shield_crack_1_sound" src="assets/audio/enemies/0elyvorg/elyvorg_shield_crack_1_sound.mp3" preload="auto"></audio>
+    <audio id="elyvorg_shield_crack_2_sound" src="assets/audio/enemies/0elyvorg/elyvorg_shield_crack_2_sound.mp3" preload="auto"></audio>
+    <audio id="elyvorg_shield_crack_3_sound" src="assets/audio/enemies/0elyvorg/elyvorg_shield_crack_3_sound.mp3" preload="auto"></audio>
+    <audio id="elyvorg_electricity_wheel_sound" src="assets/audio/enemies/0elyvorg/elyvorg_electricity_wheel_sound.mp3" preload="auto"></audio>
+    <audio id="elyvorg_electricity_wheel_warning_sound" src="assets/audio/enemies/0elyvorg/elyvorg_electricity_wheel_warning_sound.mp3" preload="auto"></audio>
+    <audio id="elyvorg_gravitational_aura_release_sound_effect" src="assets/audio/enemies/0elyvorg/elyvorg_gravitational_aura_release_sound_effect.mp3" preload="auto"></audio>
+    <audio id="elyvorg_gravitational_aura_sound_effect" src="assets/audio/enemies/0elyvorg/elyvorg_gravitational_aura_sound_effect.mp3" preload="auto"></audio>
+    <audio id="elyvorg_ink_bomb_sound" src="assets/audio/enemies/0elyvorg/elyvorg_ink_bomb_sound.mp3" preload="auto"></audio>
+    <audio id="elyvorg_ink_bomb_throw_sound" src="assets/audio/enemies/0elyvorg/elyvorg_ink_bomb_throw_sound.mp3" preload="auto"></audio>
+    <audio id="elyvorg_purple_fireball_sound_effect" src="assets/audio/enemies/0elyvorg/elyvorg_purple_fireball_sound_effect.mp3" preload="auto"></audio>
+    <audio id="elyvorg_purple_thunder_sound_effect" src="assets/audio/enemies/0elyvorg/elyvorg_purple_thunder_sound_effect.mp3" preload="auto"></audio>
+    <audio id="elyvorg_purple_thunder_attack_sound_effect_1" src="assets/audio/enemies/0elyvorg/elyvorg_purple_thunder_attack_sound_effect_1.mp3" preload="auto"></audio>
+    <audio id="elyvorg_purple_thunder_attack_sound_effect_2" src="assets/audio/enemies/0elyvorg/elyvorg_purple_thunder_attack_sound_effect_2.mp3" preload="auto"></audio>
+    <audio id="elyvorg_poison_drop_indicator_sound" src="assets/audio/enemies/0elyvorg/elyvorg_poison_drop_indicator_sound.mp3" preload="auto"></audio>
+    <audio id="elyvorg_poison_drop_rain_sound" src="assets/audio/enemies/0elyvorg/elyvorg_poison_drop_rain_sound.mp3" preload="auto"></audio>
+    <audio id="elyvorg_slash_attack_sound" src="assets/audio/enemies/0elyvorg/elyvorg_slash_attack_sound.mp3" preload="auto"></audio>
+    <audio id="elyvorg_slash_warning_sound" src="assets/audio/enemies/0elyvorg/elyvorg_slash_warning_sound.mp3" preload="auto"></audio>
+    <audio id="elyvorg_arrow_attack_sound" src="assets/audio/enemies/0elyvorg/elyvorg_arrow_attack_sound.mp3" preload="auto"></audio>
+    <audio id="elyvorg_teleport_sound_effect" src="assets/audio/enemies/0elyvorg/elyvorg_teleport_sound_effect.mp3" preload="auto"></audio>
+    <audio id="elyvorg_ghost_hit_sound_effect" src="assets/audio/enemies/0elyvorg/elyvorg_ghost_hit_sound_effect.mp3" preload="auto"></audio>
+    <audio id="elyvorg_purple_laser_destroyed_sound" src="assets/audio/enemies/0elyvorg/elyvorg_purple_laser_destroyed_sound.mp3" preload="auto"></audio>
+    <!-- glacikal audio -->
+    <audio id="iceTrailSound" src="assets/audio/enemies/0glacikal/iceTrailSound.mp3" preload="auto"></audio>
+    <audio id="iceSlashSound" src="assets/audio/enemies/0glacikal/iceSlashSound.mp3" preload="auto"></audio>
+    <audio id="iceSpiderSound" src="assets/audio/enemies/0glacikal/iceSpiderSound.mp3" preload="auto"></audio>
+    <audio id="glacikalJumpSound" src="assets/audio/enemies/0glacikal/glacikalJumpSound.mp3" preload="auto"></audio>
+    <audio id="glacikalRunSound" src="assets/audio/enemies/0glacikal/glacikalRunSound.mp3" preload="auto"></audio>
+    <audio id="spinningIceBallsSound" src="assets/audio/enemies/0glacikal/spinningIceBallsSound.mp3" preload="auto"></audio>
+    <audio id="undergroundIcicleSound" src="assets/audio/enemies/0glacikal/undergroundIcicleSound.mp3" preload="auto"></audio>
+    <!-- ntharax audio -->
+    <audio id="burrowInSound" src="assets/audio/enemies/0ntharax/burrowInSound.mp3" preload="auto"></audio>
+    <audio id="burrowOutSound" src="assets/audio/enemies/0ntharax/burrowOutSound.mp3" preload="auto"></audio>
+    <audio id="healingStarSound" src="assets/audio/enemies/0ntharax/healingStarSound.mp3" preload="auto"></audio>
+    <audio id="ntharaxWingFlapSound" src="assets/audio/enemies/0ntharax/ntharaxWingFlapSound.mp3" preload="auto"></audio>
+    <audio id="ntharaxWindGustSound" src="assets/audio/enemies/0ntharax/ntharaxWindGustSound.mp3" preload="auto"></audio>
+    <audio id="whileInAirSound" src="assets/audio/enemies/0ntharax/whileInAirSound.mp3" preload="auto"></audio>
+    <audio id="ntharaxWingFlapFly1Sound" src="assets/audio/enemies/0ntharax/ntharaxWingFlapFly1Sound.mp3" preload="auto"></audio>
+    <audio id="ntharaxWingFlapFly2Sound" src="assets/audio/enemies/0ntharax/ntharaxWingFlapFly2Sound.mp3" preload="auto"></audio>
+    <audio id="purpleChargeSound" src="assets/audio/enemies/0ntharax/purpleChargeSound.mp3" preload="auto"></audio>
+    <audio id="purpleReleaseSound" src="assets/audio/enemies/0ntharax/purpleReleaseSound.mp3" preload="auto"></audio>
+    <audio id="yellowChargeSound" src="assets/audio/enemies/0ntharax/yellowChargeSound.mp3" preload="auto"></audio>
+    <audio id="yellowReleaseSound" src="assets/audio/enemies/0ntharax/yellowReleaseSound.mp3" preload="auto"></audio>
+    <audio id="blackChargeSound" src="assets/audio/enemies/0ntharax/blackChargeSound.mp3" preload="auto"></audio>
+    <audio id="blackReleaseSound" src="assets/audio/enemies/0ntharax/blackReleaseSound.mp3" preload="auto"></audio>
+    <audio id="distortionChargeSound" src="assets/audio/enemies/0ntharax/distortionChargeSound.mp3" preload="auto"></audio>
+    <audio id="galacticSpikeEmergingSound" src="assets/audio/enemies/0ntharax/galacticSpikeEmergingSound.mp3" preload="auto"></audio>
+    <audio id="galacticSpikeRetractSound" src="assets/audio/enemies/0ntharax/galacticSpikeRetractSound.mp3" preload="auto"></audio>
+    <audio id="purpleBallOrbStartSound" src="assets/audio/enemies/0ntharax/purpleBallOrbStartSound.mp3" preload="auto"></audio>
+    <audio id="purpleBallOrbLaunchSound" src="assets/audio/enemies/0ntharax/purpleBallOrbLaunchSound.mp3" preload="auto"></audio>
+    <audio id="distortionStartSound" src="assets/audio/enemies/0ntharax/distortionStartSound.mp3" preload="auto"></audio>
+    <audio id="distortionEndSound" src="assets/audio/enemies/0ntharax/distortionEndSound.mp3" preload="auto"></audio>
+    <audio id="diveFallingSound" src="assets/audio/enemies/0ntharax/diveFallingSound.mp3" preload="auto"></audio>
+    <audio id="diveImpactSound" src="assets/audio/enemies/0ntharax/diveImpactSound.mp3" preload="auto"></audio>
+    <audio id="kamehamehaBeamAttackSound" src="assets/audio/enemies/0ntharax/kamehamehaBeamAttackSound.mp3" preload="auto"></audio>
+    <audio id="kamehamehaBeamChargeSound" src="assets/audio/enemies/0ntharax/kamehamehaBeamChargeSound.mp3" preload="auto"></audio>
+    <audio id="laserBallSound" src="assets/audio/enemies/0ntharax/laserBallSound.mp3" preload="auto"></audio>
+    <audio id="slapGroundSound" src="assets/audio/enemies/0ntharax/slapGroundSound.mp3" preload="auto"></audio>
+    <audio id="tentacleEmergeSound" src="assets/audio/enemies/0ntharax/tentacleEmergeSound.mp3" preload="auto"></audio>
+    <audio id="tentacleRetractSound" src="assets/audio/enemies/0ntharax/tentacleRetractSound.mp3" preload="auto"></audio>
+    <audio id="mode2TranformationSound" src="assets/audio/enemies/0ntharax/mode2TranformationSound.mp3" preload="auto"></audio>
+    <audio id="mode2ExplosionSound" src="assets/audio/enemies/0ntharax/mode2ExplosionSound.mp3" preload="auto"></audio>
+    <audio id="bossJumpingSound" src="assets/audio/enemies/0ntharax/bossJumpingSound.mp3" preload="auto"></audio>
+    <audio id="bossLandingSound" src="assets/audio/enemies/0ntharax/bossLandingSound.mp3" preload="auto"></audio>
+    <audio id="bossRunningSound" src="assets/audio/enemies/0ntharax/bossRunningSound.mp3" preload="auto"></audio>
+    <!-- projectiles audio -->
+    <audio id="windAttackAudio" src="assets/audio/enemies/0projectiles/windAttackAudio.mp3" preload="auto"></audio>
+    <audio id="tornadoAudio" src="assets/audio/enemies/0projectiles/tornadoAudio.mp3" preload="auto"></audio>
+    <audio id="leafAttackAudio" src="assets/audio/enemies/0projectiles/leafAttackAudio.mp3" preload="auto"></audio>
+    <audio id="laserAttackAudio" src="assets/audio/enemies/0projectiles/laserAttackAudio.mp3" preload="auto"></audio>
+    <audio id="spitSound" src="assets/audio/enemies/0projectiles/spitSound.mp3" preload="auto"></audio>
+    <audio id="acidSoundEffect" src="assets/audio/enemies/0projectiles/acidSoundEffect.mp3" preload="auto"></audio>
+    <audio id="iceSlowedSound" src="assets/audio/enemies/0projectiles/iceSlowedSound.mp3" preload="auto"></audio>
+    <audio id="staticSound" src="assets/audio/enemies/0projectiles/staticSound.mp3" preload="auto"></audio>
+    <audio id="rockAttackSound" src="assets/audio/enemies/0projectiles/rockAttackSound.mp3" preload="auto"></audio>
+    <!-- ground rumble -->
+    <audio id="groundRumbleSound" src="assets/audio/enemies/0groundRumble/groundRumbleSound.mp3" preload="auto"></audio>
+    <!-- goblito audio -->
+    <audio id="goblinDie" src="assets/audio/enemies/goblito/goblinDie.mp3" preload="auto"></audio>
+    <audio id="goblinStealing" src="assets/audio/enemies/goblito/goblinStealing.mp3" preload="auto"></audio>
+    <audio id="goblinRunSound" src="assets/audio/enemies/goblito/goblinRunSound.mp3" preload="auto"></audio>
+    <audio id="goblinJumpSound" src="assets/audio/enemies/goblito/goblinJumpSound.mp3" preload="auto"></audio>
+    <!-- dotter, lilHornet, citrifly, berrifly, lazyMosquito audio -->
+    <audio id="buzzingFly" src="assets/audio/enemies/smallFly/buzzingFly.mp3" preload="auto"></audio>
+    <!-- meatSoldier audio -->
+    <audio id="meatSoldierSound" src="assets/audio/enemies/meatSoldier/meatSoldierSound.mp3" preload="auto"></audio>
+    <!-- abyssaw audio -->
+    <audio id="spinningChainsaw" src="assets/audio/enemies/abyssaw/spinningChainsaw.mp3" preload="auto"></audio>
+    <!-- geargle audio -->
+    <audio id="helicopterSound" src="assets/audio/enemies/geargle/helicopterSound.mp3" preload="auto"></audio>
+    <!-- moonsect audio -->
+    <audio id="moonsectFlapAudio" src="assets/audio/enemies/moonsect/moonsectFlapAudio.mp3" preload="auto"></audio>
+    <!-- lunny audio -->
+    <audio id="ravenSingleFlap" src="assets/audio/enemies/lunny/ravenSingleFlap.mp3" preload="auto"></audio>
+    <!-- walterTheGhost audio -->
+    <audio id="ghostHmAudio" src="assets/audio/enemies/walterTheGhost/ghostHmAudio.mp3" preload="auto"></audio>
+    <!-- skelly audio -->
+    <audio id="skellyJumpSound" src="assets/audio/enemies/skelly/skellyJumpSound.mp3" preload="auto"></audio>
+    <!-- bee audio -->
+    <audio id="beeBuzzing" src="assets/audio/enemies/bee/beeBuzzing.mp3" preload="auto"></audio>
+    <!-- angryBee, volcanoWasp audio -->
+    <audio id="angryBeeBuzzing" src="assets/audio/enemies/bee/angryBeeBuzzing.mp3" preload="auto"></audio>
+    <!-- gloomlet audio -->
+    <audio id="gloomletHumming" src="assets/audio/enemies/gloomlet/gloomletHumming.mp3" preload="auto"></audio>
+    <!-- doll audio -->
+    <audio id="auraSoundEffect" src="assets/audio/enemies/dolly/auraSoundEffect.mp3" preload="auto"></audio>
+    <audio id="dollHumming" src="assets/audio/enemies/dolly/dollHumming.mp3" preload="auto"></audio>
+    <!-- jerry audio -->
+    <audio id="kiteSound" src="assets/audio/enemies/jerry/kiteSound.mp3" preload="auto"></audio>
+    <audio id="throwingBombSound" src="assets/audio/enemies/jerry/throwingBombSound.mp3" preload="auto"></audio>
+    <!-- duskPlant, bigGreener audio -->
+    <audio id="teethChatteringSound" src="assets/audio/enemies/plants/teethChatteringSound.mp3" preload="auto"></audio>
+    <!-- skulnap audio -->
+    <audio id="fuseSound" src="assets/audio/enemies/skulnap/fuseSound.mp3" preload="auto"></audio>
+    <audio id="skeletonRattlingSound" src="assets/audio/enemies/skulnap/skeletonRattlingSound.mp3" preload="auto"></audio>
+    <!-- sluggie, snailey, larvox audio -->
+    <audio id="slimyWalkSound" src="assets/audio/enemies/slug/slimyWalkSound.mp3" preload="auto"></audio>
+    <!-- silknoir audio -->
+    <audio id="nightSpiderSound" src="assets/audio/enemies/silknoir/nightSpiderSound.mp3" preload="auto"></audio>
+    <!-- toxhop audio -->
+    <audio id="frogSound" src="assets/audio/enemies/toxhop/frogSound.mp3" preload="auto"></audio>
+    <audio id="landingJumpSound" src="assets/audio/enemies/toxhop/landingJumpSound.mp3" preload="auto"></audio>
+    <!-- glidospike audio -->
+    <audio id="flyMonsterFlap" src="assets/audio/enemies/glidospike/flyMonsterFlap.mp3" preload="auto"></audio>
+    <!-- vertibat audio -->
+    <audio id="wooshBat" src="assets/audio/enemies/vertibat/wooshBat.mp3" preload="auto"></audio>
+    <audio id="batPitch" src="assets/audio/enemies/vertibat/batPitch.mp3" preload="auto"></audio>
+    <!-- ben audio -->
+    <audio id="verticalGhostSound" src="assets/audio/enemies/ben/verticalGhostSound.mp3" preload="auto"></audio>
+    <!-- razorfin audio -->
+    <audio id="crunchSound" src="assets/audio/enemies/razorfin/crunchSound.mp3" preload="auto"></audio>
+    <!-- skeletonFish audio -->
+    <audio id="skeletonCrunshSound" src="assets/audio/enemies/skeletonFish/skeletonCrunshSound.mp3" preload="auto"></audio>
+    <!-- electicEel audio -->
+    <audio id="electricitySound" src="assets/audio/enemies/voltzeel/electricitySound.mp3" preload="auto"></audio>
+    <!-- jetFish audio -->
+    <audio id="rocketLauncherSound" src="assets/audio/enemies/jetFish/rocketLauncherSound.mp3" preload="auto"></audio>
+    <!-- spearFish audio -->
+    <audio id="stepWaterSound" src="assets/audio/enemies/spearFish/stepWaterSound.mp3" preload="auto"></audio>
+    <!-- jellion audio -->
+    <audio id="jellionSound" src="assets/audio/enemies/jellion/jellionSound.mp3" preload="auto"></audio>
+    <!-- karateCroco audio -->
+    <audio id="ahhhSound" src="assets/audio/enemies/karateCroco/ahhhSound.mp3" preload="auto"></audio>
+    <!-- chiquita audio -->
+    <audio id="ravenCallAudio" src="assets/audio/enemies/chiquita/ravenCallAudio.mp3" preload="auto"></audio>
+    <!-- vinelash audio -->
+    <audio id="vinelashEmergeSound" src="assets/audio/enemies/vinelash/vinelashEmergeSound.mp3" preload="auto"></audio>
+    <audio id="vinelashRetractSound" src="assets/audio/enemies/vinelash/vinelashRetractSound.mp3" preload="auto"></audio>
+    <!-- berrifly audio -->
+    <audio id="iceballThrowSound" src="assets/audio/enemies/berrifly/iceballThrowSound.mp3" preload="auto"></audio>
+    <!-- sunflora audio -->
+    <audio id="yellowLaserBeamSound" src="assets/audio/enemies/sunflora/yellowLaserBeamSound.mp3" preload="auto"></audio>
+    <!-- piper audio -->
+    <audio id="extendingSound" src="assets/audio/enemies/piper/extendingSound.mp3" preload="auto"></audio>
+    <!-- garry audio -->
+    <audio id="inkSpit" src="assets/audio/enemies/garry/inkSpit.mp3" preload="auto"></audio>
+    <!-- eggry audio -->
+    <audio id="eggrySound" src="assets/audio/enemies/eggry/eggrySound.mp3" preload="auto"></audio>
+    <!-- leafSlug audio -->
+    <audio id="leafSlugSound" src="assets/audio/enemies/leafSlug/leafSlugSound.mp3" preload="auto"></audio>
+    <!-- venflora audio -->
+    <audio id="venfloraProjectileSound" src="assets/audio/enemies/venflora/venfloraProjectileSound.mp3" preload="auto"></audio>
+    <!-- venoblitz audio -->
+    <audio id="venoblitzRunningSound" src="assets/audio/enemies/venoblitz/venoblitzRunningSound.mp3" preload="auto"></audio>
+    <!-- venoblitz audio -->
+    <audio id="mycoraMouthSound" src="assets/audio/enemies/mycora/mycoraMouthSound.mp3" preload="auto"></audio>
+    <audio id="mycoraMouthCloseSound" src="assets/audio/enemies/mycora/mycoraMouthCloseSound.mp3" preload="auto"></audio>
+    <!-- scorble audio -->
+    <audio id="scorbleSound" src="assets/audio/enemies/scorble/scorbleSound.mp3" preload="auto"></audio>
+    <!-- magmapod audio -->
+    <audio id="magmapodProjectileSound" src="assets/audio/enemies/magmapod/magmapodProjectileSound.mp3" preload="auto"></audio>
+    <!-- volcanurtle audio -->
+    <audio id="volcanurtleSound" src="assets/audio/enemies/volcanurtle/volcanurtleSound.mp3" preload="auto"></audio>
+    <!-- bloburn audio -->
+    <audio id="bloburnSound" src="assets/audio/enemies/bloburn/bloburnSound.mp3" preload="auto"></audio>
+    <!-- scorvex audio -->
+    <audio id="scorvexProjectileSound" src="assets/audio/enemies/scorvex/scorvexProjectileSound.mp3" preload="auto"></audio>
+    <!-- lavaryn audio -->
+    <audio id="lavarynEmergeSound" src="assets/audio/enemies/lavaryn/lavarynEmergeSound.mp3" preload="auto"></audio>
+    <audio id="lavarynProjectileSound" src="assets/audio/enemies/lavaryn/lavarynProjectileSound.mp3" preload="auto"></audio>
+    <!-- cryopede audio -->
+    <audio id="cryopedeWalkingSound" src="assets/audio/enemies/cryopede/cryopedeWalkingSound.mp3" preload="auto"></audio>
+    <!-- frostling audio -->
+    <audio id="frostlingSound" src="assets/audio/enemies/frostling/frostlingSound.mp3" preload="auto"></audio>
+    <!-- globby audio -->
+    <audio id="globbySound" src="assets/audio/enemies/globby/globbySound.mp3" preload="auto"></audio>
+    <!-- drillice audio -->
+    <audio id="drilliceEmergeSound" src="assets/audio/enemies/drillice/drilliceEmergeSound.mp3" preload="auto"></audio>
+    <audio id="drilliceRetractSound" src="assets/audio/enemies/drillice/drilliceRetractSound.mp3" preload="auto"></audio>
+    <audio id="drilliceHoldSound" src="assets/audio/enemies/drillice/drilliceHoldSound.mp3" preload="auto"></audio>
+    <!-- oozel audio -->
+    <audio id="oozelFallingSound" src="assets/audio/enemies/oozel/oozelFallingSound.mp3" preload="auto"></audio>
+    <!-- mawrune audio -->
+    <audio id="mawruneBiteSound" src="assets/audio/enemies/mawrune/mawruneBiteSound.mp3" preload="auto"></audio>
+    <!-- runespider audio -->
+    <audio id="runespiderWalkingSound" src="assets/audio/enemies/runespider/runespiderWalkingSound.mp3" preload="auto"></audio>
+    <!-- voidserp audio -->
+    <audio id="voidserpSound" src="assets/audio/enemies/voidserp/voidserpSound.mp3" preload="auto"></audio>
+    <!-- golex audio -->
+    <audio id="golexMovingSound" src="assets/audio/enemies/golex/golexMovingSound.mp3" preload="auto"></audio>
+    <audio id="golexAppearingSound" src="assets/audio/enemies/golex/golexAppearingSound.mp3" preload="auto"></audio>
+    <!-- wardrake audio -->
+    <audio id="wardrakeProjectileSound" src="assets/audio/enemies/wardrake/wardrakeProjectileSound.mp3" preload="auto"></audio>
+    <audio id="wardrakeGrowlSound" src="assets/audio/enemies/wardrake/wardrakeGrowlSound.mp3" preload="auto"></audio>
+    <!-- nebulure audio -->
+    <audio id="nebulureSuctionSound" src="assets/audio/enemies/nebulure/nebulureSuctionSound.mp3" preload="auto"></audio>
+    <!-- johnny audio -->
+    <audio id="johnnyAlienSound" src="assets/audio/enemies/johnny/johnnyAlienSound.mp3" preload="auto"></audio>
+    <!-- veynoculus audio -->
+    <audio id="veynoculusSound" src="assets/audio/enemies/veynoculus/veynoculusSound.mp3" preload="auto"></audio>
+    <!-- crabula audio -->
+    <audio id="crabulaSnippingSound" src="assets/audio/enemies/crabula/crabulaSnippingSound.mp3" preload="auto"></audio>
+    <audio id="crabulaEntranceSound" src="assets/audio/enemies/crabula/crabulaEntranceSound.mp3" preload="auto"></audio>
+    <!-- frogula audio -->
+    <audio id="frogulaSound" src="assets/audio/enemies/frogula/frogulaSound.mp3" preload="auto"></audio>
+    <!-- frogula audio -->
+    <audio id="oculithEmergeSound" src="assets/audio/enemies/oculith/oculithEmergeSound.mp3" preload="auto"></audio>
+    <!-- astraider audio -->
+    <audio id="astraiderWalkingSound" src="assets/audio/enemies/astraider/astraiderWalkingSound.mp3" preload="auto"></audio>
+    <!-- borion audio -->
+    <audio id="borionEmergeSound" src="assets/audio/enemies/borion/borionEmergeSound.mp3" preload="auto"></audio>
+    <audio id="borionRetractSound" src="assets/audio/enemies/borion/borionRetractSound.mp3" preload="auto"></audio>
+    <audio id="borionProjectileSound" src="assets/audio/enemies/borion/borionProjectileSound.mp3" preload="auto"></audio>
+    <audio id="borionMouthSound" src="assets/audio/enemies/borion/borionMouthSound.mp3" preload="auto"></audio>
+<!-- icon image -->
+<img id="firedogHead" src="assets/icons/firedogHead.png">
+<!-- menu images -->
+<img id="mainmenubackground" src="assets/menu/mainmenubackground.png">
+<img id="mainmenubackgroundhowtoplay" src="assets/menu/mainmenubackgroundhowtoplay.png">
+<img id="skinStage" src="assets/menu/skinStage.png">
+<!-- stars stickers -->
+<img id="greenBand" src="assets/menu/starsSticker/greenBand.png">
+<img id="blankStarLeft" src="assets/menu/starsSticker/blankStarLeft.png">
+<img id="blankStarMiddle" src="assets/menu/starsSticker/blankStarMiddle.png">
+<img id="blankStarRight" src="assets/menu/starsSticker/blankStarRight.png">
+<img id="filledStarLeft" src="assets/menu/starsSticker/filledStarLeft.png">
+<img id="filledStarMiddle" src="assets/menu/starsSticker/filledStarMiddle.png">
+<img id="filledStarRight" src="assets/menu/starsSticker/filledStarRight.png">
+<img id="storyCompleteText" src="assets/menu/starsSticker/storyCompleteText.png">
+<!-- enemy lore images -->
+<img id="enemyLoreBookBackground" src="assets/menu/enemyLore/enemyLoreBookBackground.png">
+<img id="map1Cover" src="assets/menu/enemyLore/map1Cover.png">
+<img id="map2Cover" src="assets/menu/enemyLore/map2Cover.png">
+<img id="map3Cover" src="assets/menu/enemyLore/map3Cover.png">
+<img id="map4Cover" src="assets/menu/enemyLore/map4Cover.png">
+<img id="map5Cover" src="assets/menu/enemyLore/map5Cover.png">
+<img id="map6Cover" src="assets/menu/enemyLore/map6Cover.png">
+<img id="map7Cover" src="assets/menu/enemyLore/map7Cover.png">
+<img id="bonusMap1Cover" src="assets/menu/enemyLore/bonusMap1Cover.png">
+<img id="bonusMap2Cover" src="assets/menu/enemyLore/bonusMap2Cover.png">
+<img id="bonusMap3Cover" src="assets/menu/enemyLore/bonusMap3Cover.png">
+<!-- projectiles images -->
+<img id="normalProjectile" src="assets/menu/enemyLore/projectile/normalProjectile.png">
+<img id="stunProjectile" src="assets/menu/enemyLore/projectile/stunProjectile.png">
+<img id="redProjectile" src="assets/menu/enemyLore/projectile/redProjectile.png">
+<img id="slowProjectile" src="assets/menu/enemyLore/projectile/slowProjectile.png">
+<img id="poisonProjectile" src="assets/menu/enemyLore/projectile/poisonProjectile.png">
+<img id="frozenProjectile" src="assets/menu/enemyLore/projectile/frozenProjectile.png">
+<img id="allProjectile" src="assets/menu/enemyLore/projectile/allProjectile.png">
+    <!-- forest images -->
+    <img id="forestmap" src="assets/menu/forestMap/forestmap.png">
+    <img id="forestmapNight" src="assets/menu/forestMap/forestmapNight.png">
+    <!-- saving/delete images -->
+    <img id="savingAnimation" src="assets/menu/saveAndDeleteAnimation/savingAnimation.png">
+    <img id="savingBookAnimation" src="assets/menu/saveAndDeleteAnimation/savingBookAnimation.png">
+    <img id="deleteProgressAnimation" src="assets/menu/saveAndDeleteAnimation/deleteProgressAnimation.png">
+    <img id="deleteProgressBookAnimation" src="assets/menu/saveAndDeleteAnimation/deleteProgressBookAnimation.png">
+<!-- how to play -->
+<img id="keycap" src="assets/menu/howToPlayImages/keycap.png">
+<img id="enterKeycap" src="assets/menu/howToPlayImages/enterKeycap.png">
+<img id="shiftKeycap" src="assets/menu/howToPlayImages/shiftKeycap.png">
+<img id="leftClick" src="assets/menu/howToPlayImages/leftClick.png">
+<img id="rightClick" src="assets/menu/howToPlayImages/rightClick.png">
+<img id="scrollWheelClick" src="assets/menu/howToPlayImages/scrollWheelClick.png">
+<img id="mouseButton4Click" src="assets/menu/howToPlayImages/mouseButton4Click.png">
+<!-- ability UI -->
+<img id="fireballUI" src="assets/abilityUI/fireballUI.png">
+<img id="fireballRedPotionUI" src="assets/abilityUI/fireballRedPotionUI.png">
+<img id="divingUI" src="assets/abilityUI/divingUI.png">
+<img id="dashingUI" src="assets/abilityUI/dashingUI.png">
+<img id="invisibleUI" src="assets/abilityUI/invisibleUI.png">
+<!-- entities -->
+    <!-- firedog -->
+        <!-- skins -->
+        <img id="defaultSkin" src="assets/entities/firedog/skins/defaultSkin.png">
+        <img id="midnightSteelSkin" src="assets/entities/firedog/skins/midnightSteelSkin.png">
+        <img id="sunsetIronSkin" src="assets/entities/firedog/skins/sunsetIronSkin.png">
+        <img id="reddenShockSkin" src="assets/entities/firedog/skins/reddenShockSkin.png">
+        <img id="neonPinkSkin" src="assets/entities/firedog/skins/neonPinkSkin.png">
+        <img id="ghostSkin" src="assets/entities/firedog/skins/ghostSkin.png">
+        <img id="zombieSkin" src="assets/entities/firedog/skins/zombieSkin.png">
+        <img id="sharkSkin" src="assets/entities/firedog/skins/sharkSkin.png">
+        <img id="zebraSkin" src="assets/entities/firedog/skins/zebraSkin.png">
+        <img id="foxSkin" src="assets/entities/firedog/skins/foxSkin.png">
+        <img id="leopardSkin" src="assets/entities/firedog/skins/leopardSkin.png">
+        <img id="tigerSkin" src="assets/entities/firedog/skins/tigerSkin.png">
+        <img id="iceBreakerSkin" src="assets/entities/firedog/skins/iceBreakerSkin.png">
+        <img id="infernalSkin" src="assets/entities/firedog/skins/infernalSkin.png">
+        <img id="galaxySkin" src="assets/entities/firedog/skins/galaxySkin.png">
+        <img id="shinySkin" src="assets/entities/firedog/skins/shinySkin.png">
+        <img id="rainbowSkin" src="assets/entities/firedog/skins/defaultSkin.png">
+        <!-- outfits -->
+            <!-- head -->
+            <img id="unicornHornOutfit" src="assets/entities/firedog/outfits/unicornHornOutfit.png">
+            <img id="hatOutfit" src="assets/entities/firedog/outfits/hatOutfit.png">
+            <img id="flowerOutfit" src="assets/entities/firedog/outfits/flowerOutfit.png">
+            <img id="frogCrownOutfit" src="assets/entities/firedog/outfits/frogCrownOutfit.png">
+            <img id="cowboyHatOutfit" src="assets/entities/firedog/outfits/cowboyHatOutfit.png">
+            <img id="bandanaOutfit" src="assets/entities/firedog/outfits/bandanaOutfit.png">
+            <img id="catEarsOutfit" src="assets/entities/firedog/outfits/catEarsOutfit.png">
+            <img id="devilHornsOutfit" src="assets/entities/firedog/outfits/devilHornsOutfit.png">
+            <img id="kingsCrownOutfit" src="assets/entities/firedog/outfits/kingsCrownOutfit.png">
+            <img id="vikingHelmetOutfit" src="assets/entities/firedog/outfits/vikingHelmetOutfit.png">
+            <img id="clownWigOutfit" src="assets/entities/firedog/outfits/clownWigOutfit.png">
+            <!-- neck -->
+            <img id="hawaiianNecklaceOutfit" src="assets/entities/firedog/outfits/hawaiianNecklaceOutfit.png">
+            <img id="necktieOutfit" src="assets/entities/firedog/outfits/necktieOutfit.png">
+            <img id="bowtieOutfit" src="assets/entities/firedog/outfits/bowtieOutfit.png">
+            <img id="scarfOutfit" src="assets/entities/firedog/outfits/scarfOutfit.png">
+            <img id="neckerchiefOutfit" src="assets/entities/firedog/outfits/neckerchiefOutfit.png">
+            <img id="pearlOutfit" src="assets/entities/firedog/outfits/pearlOutfit.png">
+            <img id="cubanChainOutfit" src="assets/entities/firedog/outfits/cubanChainOutfit.png">
+            <img id="championMedalOutfit" src="assets/entities/firedog/outfits/championMedalOutfit.png">
+            <img id="spikeChokerOutfit" src="assets/entities/firedog/outfits/spikeChokerOutfit.png">
+            <!-- eyes -->
+            <img id="roundGlassesOutfit" src="assets/entities/firedog/outfits/roundGlassesOutfit.png">
+            <img id="wayfarerSunglassesOutfit" src="assets/entities/firedog/outfits/wayfarerSunglassesOutfit.png">
+            <img id="leopardPrintSunglassesOutfit" src="assets/entities/firedog/outfits/leopardPrintSunglassesOutfit.png">
+            <img id="pirateEyePatchOutfit" src="assets/entities/firedog/outfits/pirateEyePatchOutfit.png">
+            <img id="glasses3dOutfit" src="assets/entities/firedog/outfits/glasses3dOutfit.png">
+            <img id="thugSunglassesOutfit" src="assets/entities/firedog/outfits/thugSunglassesOutfit.png">
+            <!-- nose -->
+            <img id="bullRingOutfit" src="assets/entities/firedog/outfits/bullRingOutfit.png">
+            <img id="catWhiskersOutfit" src="assets/entities/firedog/outfits/catWhiskersOutfit.png">
+            <img id="clownNoseOutfit" src="assets/entities/firedog/outfits/clownNoseOutfit.png">
+            <img id="mustacheOutfit" src="assets/entities/firedog/outfits/mustacheOutfit.png">
+        <!-- firedog animations -->
+        <img id="dust_black" src="assets/entities/firedog/animations/dust_black.png">
+        <img id="ice_crystal" src="assets/entities/firedog/animations/ice_crystal.png">
+        <img id="fire" src="assets/entities/firedog/animations/fire.png">
+        <img id="fireball" src="assets/entities/firedog/animations/fireball.png">
+        <img id="redPotionFireball" src="assets/entities/firedog/animations/redPotionFireball.png">
+        <img id="bluefire" src="assets/entities/firedog/animations/bluefire.png">
+        <img id="bubble" src="assets/entities/firedog/animations/bubble.png">
+        <img id="bluebubble" src="assets/entities/firedog/animations/bluebubble.png">
+        <img id="frozenIce" src="assets/entities/firedog/animations/frozenIce.png">
+    <!-- penguin -->
+    <img id="penguinBatSprite" src="assets/entities/penguin/penguinBatSprite.png">
+    <img id="penguinPistolSprite" src="assets/entities/penguin/penguinPistolSprite.png">
+    <img id="penguinDead" src="assets/entities/penguin/penguinDead.png">
+    <!-- enemies -->
+        <!-- projectiles -->
+        <img id="leafAttack" src="assets/entities/enemies/projectiles/leafAttack.png">
+        <img id="darkLeafAttack" src="assets/entities/enemies/projectiles/darkLeafAttack.png">
+        <img id="windAttack" src="assets/entities/enemies/projectiles/windAttack.png">
+        <img id="aura" src="assets/entities/enemies/projectiles/aura.png">
+        <img id="poison_spit" src="assets/entities/enemies/projectiles/poison_spit.png">
+        <img id="iceBall" src="assets/entities/enemies/projectiles/iceBall.png">
+        <img id="darkLaser" src="assets/entities/enemies/projectiles/darkLaser.png">
+        <img id="yellowBeam" src="assets/entities/enemies/projectiles/yellowBeam.png">
+        <img id="purpleLaser" src="assets/entities/enemies/projectiles/purpleLaser.png">
+        <img id="inkBeam" src="assets/entities/enemies/projectiles/inkBeam.png">
+        <img id="frozenShard" src="assets/entities/enemies/projectiles/frozenShard.png">
+        <img id="lavaBall" src="assets/entities/enemies/projectiles/lavaBall.png">
+        <img id="poisonousOrb" src="assets/entities/enemies/projectiles/poisonousOrb.png">
+        <!-- elyvorg -->
+        <img id="elyvorgIdle" src="assets/entities/enemies/Bosses/Elyvorg/elyvorgIdle.png">
+        <img id="elyvorgLaserIdle" src="assets/entities/enemies/Bosses/Elyvorg/elyvorgLaserIdle.png">
+        <img id="elyvorgGravityIdle" src="assets/entities/enemies/Bosses/Elyvorg/elyvorgGravityIdle.png">
+        <img id="elyvorgMeteorIdle" src="assets/entities/enemies/Bosses/Elyvorg/elyvorgMeteorIdle.png">
+        <img id="elyvorgPoisonIdle" src="assets/entities/enemies/Bosses/Elyvorg/elyvorgPoisonIdle.png">
+        <img id="elyvorgPistolIdle" src="assets/entities/enemies/Bosses/Elyvorg/elyvorgPistolIdle.png">
+        <img id="elyvorgGhostIdle" src="assets/entities/enemies/Bosses/Elyvorg/elyvorgGhostIdle.png">
+        <img id="elyvorgInkIdle" src="assets/entities/enemies/Bosses/Elyvorg/elyvorgInkIdle.png">
+        <img id="elyvorgIdleFireball" src="assets/entities/enemies/Bosses/Elyvorg/elyvorgIdleFireball.png">
+        <img id="elyvorgRechargeIdle" src="assets/entities/enemies/Bosses/Elyvorg/elyvorgRechargeIdle.png">
+        <img id="elyvorgRun" src="assets/entities/enemies/Bosses/Elyvorg/elyvorgRun.png">
+        <img id="elyvorgJump" src="assets/entities/enemies/Bosses/Elyvorg/elyvorgJump.png">
+        <img id="elyvorgThunderIdle" src="assets/entities/enemies/Bosses/Elyvorg/elyvorgThunderIdle.png">
+            <!-- abilities -->
+            <img id="barrier" src="assets/entities/enemies/Bosses/Elyvorg/abilities/barrier.png">
+            <img id="barrier1" src="assets/entities/enemies/Bosses/Elyvorg/abilities/barrier1.png">
+            <img id="barrier2" src="assets/entities/enemies/Bosses/Elyvorg/abilities/barrier2.png">
+            <img id="elyvorgGhostRun" src="assets/entities/enemies/Bosses/Elyvorg/abilities/elyvorgGhostRun.png">
+            <img id="elyvorg_laser_beam" src="assets/entities/enemies/Bosses/Elyvorg/abilities/elyvorg_laser_beam.png">
+            <img id="meteorAttack" src="assets/entities/enemies/Bosses/Elyvorg/abilities/meteorAttack.png">
+            <img id="poisonDrop" src="assets/entities/enemies/Bosses/Elyvorg/abilities/poisonDrop.png">
+            <img id="electricWheel" src="assets/entities/enemies/Bosses/Elyvorg/abilities/electricWheel.png">
+            <img id="gravitationalAura" src="assets/entities/enemies/Bosses/Elyvorg/abilities/gravitationalAura.png">
+            <img id="inkBomb" src="assets/entities/enemies/Bosses/Elyvorg/abilities/inkBomb.png">
+            <img id="purpleFireball" src="assets/entities/enemies/Bosses/Elyvorg/abilities/purpleFireball.png">
+            <img id="purpleSlash" src="assets/entities/enemies/Bosses/Elyvorg/abilities/purpleSlash.png">
+            <img id="purpleThunder" src="assets/entities/enemies/Bosses/Elyvorg/abilities/purpleThunder.png">
+            <img id="blueArrow" src="assets/entities/enemies/Bosses/Elyvorg/abilities/blueArrow.png">
+            <img id="yellowArrow" src="assets/entities/enemies/Bosses/Elyvorg/abilities/yellowArrow.png">
+            <img id="greenArrow" src="assets/entities/enemies/Bosses/Elyvorg/abilities/greenArrow.png">
+            <img id="cyanArrow" src="assets/entities/enemies/Bosses/Elyvorg/abilities/cyanArrow.png">
+        <!-- glacikal -->
+        <img id="glacikalIdle" src="assets/entities/enemies/Bosses/Glacikal/glacikalIdle.png">
+        <img id="glacikalRunning" src="assets/entities/enemies/Bosses/Glacikal/glacikalRunning.png">
+        <img id="glacikalJumping" src="assets/entities/enemies/Bosses/Glacikal/glacikalJumping.png">
+        <img id="glacikalAttacking" src="assets/entities/enemies/Bosses/Glacikal/glacikalAttacking.png">
+        <img id="glacikalIcyStorm" src="assets/entities/enemies/Bosses/Glacikal/glacikalIcyStorm.png">
+        <img id="glacikalKneelDown" src="assets/entities/enemies/Bosses/Glacikal/glacikalKneelDown.png">
+        <img id="glacikalExtendedArm" src="assets/entities/enemies/Bosses/Glacikal/glacikalExtendedArm.png">
+        <img id="glacikalRecharge" src="assets/entities/enemies/Bosses/Glacikal/glacikalRecharge.png">
+            <!-- abilities -->
+            <img id="iceTrail" src="assets/entities/enemies/Bosses/Glacikal/abilities/iceTrail.png">
+            <img id="icyStormBall" src="assets/entities/enemies/Bosses/Glacikal/abilities/icyStormBall.png">
+            <img id="iceSlash" src="assets/entities/enemies/Bosses/Glacikal/abilities/iceSlash.png">
+            <img id="spinningIceBalls" src="assets/entities/enemies/Bosses/Glacikal/abilities/spinningIceBalls.png">
+            <img id="pointyIcicleShard" src="assets/entities/enemies/Bosses/Glacikal/abilities/pointyIcicleShard.png">
+            <img id="iceSpider" src="assets/entities/enemies/Bosses/Glacikal/abilities/iceSpider.png">
+            <img id="undergroundIcicle" src="assets/entities/enemies/Bosses/Glacikal/abilities/undergroundIcicle.png">
+        <!-- ntharax -->
+        <img id="ntharaxIdle" src="assets/entities/enemies/Bosses/NTharax/ntharaxIdle.png">
+        <img id="ntharaxRun" src="assets/entities/enemies/Bosses/NTharax/ntharaxRun.png">
+        <img id="ntharaxJump" src="assets/entities/enemies/Bosses/NTharax/ntharaxJump.png">
+        <img id="ntharaxDive" src="assets/entities/enemies/Bosses/NTharax/ntharaxDive.png">
+        <img id="ntharaxBall" src="assets/entities/enemies/Bosses/NTharax/ntharaxBall.png">
+        <img id="ntharaxWing" src="assets/entities/enemies/Bosses/NTharax/ntharaxWing.png">
+        <img id="ntharaxKneel" src="assets/entities/enemies/Bosses/NTharax/ntharaxKneel.png">
+        <img id="ntharaxYellow" src="assets/entities/enemies/Bosses/NTharax/ntharaxYellow.png">
+        <img id="ntharaxAsteroid" src="assets/entities/enemies/Bosses/NTharax/ntharaxAsteroid.png">
+        <img id="ntharaxBlack" src="assets/entities/enemies/Bosses/NTharax/ntharaxBlack.png">
+        <img id="ntharaxPurple" src="assets/entities/enemies/Bosses/NTharax/ntharaxPurple.png">
+        <img id="ntharaxDistortion" src="assets/entities/enemies/Bosses/NTharax/ntharaxDistortion.png">
+        <img id="ntharaxSlap" src="assets/entities/enemies/Bosses/NTharax/ntharaxSlap.png">
+        <img id="ntharaxHealing" src="assets/entities/enemies/Bosses/NTharax/ntharaxHealing.png">
+        <img id="ntharaxTentacle" src="assets/entities/enemies/Bosses/NTharax/ntharaxTentacle.png">
+        <img id="ntharaxFly" src="assets/entities/enemies/Bosses/NTharax/ntharaxFly.png">
+        <img id="ntharaxLaser" src="assets/entities/enemies/Bosses/NTharax/ntharaxLaser.png">
+            <!-- abilities -->
+            <img id="healingStar" src="assets/entities/enemies/Bosses/NTharax/abilities/healingStar.png">
+            <img id="galacticSpike" src="assets/entities/enemies/Bosses/NTharax/abilities/galacticSpike.png">
+            <img id="antennaeTentacleUpward" src="assets/entities/enemies/Bosses/NTharax/abilities/antennaeTentacleUpward.png">
+            <img id="slowLaserBall" src="assets/entities/enemies/Bosses/NTharax/abilities/slowLaserBall.png">
+            <img id="poisonLaserBall" src="assets/entities/enemies/Bosses/NTharax/abilities/poisonLaserBall.png">
+            <img id="redLaserBall" src="assets/entities/enemies/Bosses/NTharax/abilities/redLaserBall.png">
+            <img id="purpleAsteroid" src="assets/entities/enemies/Bosses/NTharax/abilities/purpleAsteroid.png">
+            <img id="blueAsteroid" src="assets/entities/enemies/Bosses/NTharax/abilities/blueAsteroid.png">
+            <img id="healingBarrier" src="assets/entities/enemies/Bosses/NTharax/abilities/healingBarrier.png">
+            <img id="healingBarrier1" src="assets/entities/enemies/Bosses/NTharax/abilities/healingBarrier1.png">
+            <img id="healingBarrier2" src="assets/entities/enemies/Bosses/NTharax/abilities/healingBarrier2.png">
+            <img id="healingBarrier3" src="assets/entities/enemies/Bosses/NTharax/abilities/healingBarrier3.png">
+            <img id="healingBarrier4" src="assets/entities/enemies/Bosses/NTharax/abilities/healingBarrier4.png">
+        <!-- goblin -->
+        <img id="goblinRun" src="assets/entities/enemies/Goblito/goblinRun.png">
+        <img id="goblinSteal" src="assets/entities/enemies/Goblito/goblinSteal.png">
+        <img id="goblinJump" src="assets/entities/enemies/Goblito/goblinJump.png">
+        <!-- map1 -->
+        <img id="abyssaw" src="assets/entities/enemies/Map1/abyssaw.png">
+        <img id="dotter" src="assets/entities/enemies/Map1/dotter.png">
+        <img id="geargle" src="assets/entities/enemies/Map1/geargle.png">
+        <img id="moonsect" src="assets/entities/enemies/Map1/moonsect.png">
+        <img id="skulnap" src="assets/entities/enemies/Map1/skulnap.png">
+        <img id="meatSoldier" src="assets/entities/enemies/Map1/meatSoldier.png">
+        <img id="lunny" src="assets/entities/enemies/Map1/lunny.png">
+        <img id="glidoSpike" src="assets/entities/enemies/Map1/glidoSpike.png">
+        <!-- map2 -->
+        <img id="duskPlant" src="assets/entities/enemies/Map2/duskPlant.png">
+        <img id="vertibat" src="assets/entities/enemies/Map2/vertibat.png">
+        <img id="silknoir" src="assets/entities/enemies/Map2/silknoir.png">
+        <img id="skelly" src="assets/entities/enemies/Map2/skelly.png">
+        <img id="walterTheGhost" src="assets/entities/enemies/Map2/walterTheGhost.png">
+        <img id="gloomlet" src="assets/entities/enemies/Map2/gloomlet.png">
+        <img id="dolly" src="assets/entities/enemies/Map2/dolly.png">
+        <img id="ben" src="assets/entities/enemies/Map2/ben.png">
+        <!-- map3 -->
+        <img id="razorfin" src="assets/entities/enemies/Map3/razorfin.png">
+        <img id="skeletonFish" src="assets/entities/enemies/Map3/skeletonFish.png">
+        <img id="spearFish" src="assets/entities/enemies/Map3/spearFish.png">
+        <img id="voltzeel" src="assets/entities/enemies/Map3/voltzeel.png">
+        <img id="jetFish" src="assets/entities/enemies/Map3/jetFish.png">
+        <img id="piper" src="assets/entities/enemies/Map3/piper.png">
+        <img id="jellion" src="assets/entities/enemies/Map3/jellion.png">
+        <img id="garry" src="assets/entities/enemies/Map3/garry.png">
+        <!-- map4 -->
+        <img id="sluggie" src="assets/entities/enemies/Map4/sluggie.png">
+        <img id="bigGreener" src="assets/entities/enemies/Map4/bigGreener.png">
+        <img id="bramble" src="assets/entities/enemies/Map4/bramble.png">
+        <img id="jerry" src="assets/entities/enemies/Map4/jerry.png">
+        <img id="chiquita" src="assets/entities/enemies/Map4/chiquita.png">
+        <img id="fofinha" src="assets/entities/enemies/Map4/fofinha.png">
+        <img id="lilHornet" src="assets/entities/enemies/Map4/lilHornet.png">
+        <img id="karateCroco" src="assets/entities/enemies/Map4/karateCroco.png">
+        <img id="vinelash" src="assets/entities/enemies/Map4/vinelash.png">
+        <!-- map5 -->
+        <img id="bee" src="assets/entities/enemies/Map5/bee.png">
+        <img id="angryBee" src="assets/entities/enemies/Map5/angryBee.png">
+        <img id="strawspider" src="assets/entities/enemies/Map5/strawspider.png">
+        <img id="snailey" src="assets/entities/enemies/Map5/snailey.png">
+        <img id="citrifly" src="assets/entities/enemies/Map5/citrifly.png">
+        <img id="berrifly" src="assets/entities/enemies/Map5/berrifly.png">
+        <img id="lazyMosquito" src="assets/entities/enemies/Map5/lazyMosquito.png">
+        <img id="leafSlug" src="assets/entities/enemies/Map5/leafSlug.png">
+        <img id="sunflora" src="assets/entities/enemies/Map5/sunflora.png">
+        <img id="eggry" src="assets/entities/enemies/Map5/eggry.png">
+        <!-- map6 -->
+        <img id="toxhop" src="assets/entities/enemies/Map6/toxhop.png">
+        <img id="venflora" src="assets/entities/enemies/Map6/venflora.png">
+        <img id="virefly" src="assets/entities/enemies/Map6/virefly.png">
+        <img id="larvox" src="assets/entities/enemies/Map6/larvox.png">
+        <img id="venarach" src="assets/entities/enemies/Map6/venarach.png">
+        <img id="mycora" src="assets/entities/enemies/Map6/mycora.png">
+        <img id="toxwing" src="assets/entities/enemies/Map6/toxwing.png">
+        <img id="venoblitz" src="assets/entities/enemies/Map6/venoblitz.png">
+        <img id="woxin" src="assets/entities/enemies/Map6/woxin.png">
+        <!-- map7 -->
+        <img id="cactrix" src="assets/entities/enemies/Map7/cactrix.png">
+        <img id="blazice" src="assets/entities/enemies/Map7/blazice.png">
+        <img id="volcanurtle" src="assets/entities/enemies/Map7/volcanurtle.png">
+        <img id="volcanoWasp" src="assets/entities/enemies/Map7/volcanoWasp.png">
+        <img id="magmapod" src="assets/entities/enemies/Map7/magmapod.png">
+        <img id="scorvex" src="assets/entities/enemies/Map7/scorvex.png">
+        <img id="emberFly" src="assets/entities/enemies/Map7/emberFly.png">
+        <img id="bloburn" src="assets/entities/enemies/Map7/bloburn.png">
+        <img id="scorble" src="assets/entities/enemies/Map7/scorble.png">
+        <img id="lavaryn" src="assets/entities/enemies/Map7/lavaryn.png">
+        <!-- bonusmap1 -->
+        <img id="iceSilknoir" src="assets/entities/enemies/BonusMap1/iceSilknoir.png">
+        <img id="crystalWasp" src="assets/entities/enemies/BonusMap1/crystalWasp.png">
+        <img id="icePlant" src="assets/entities/enemies/BonusMap1/icePlant.png">
+        <img id="globby" src="assets/entities/enemies/BonusMap1/globby.png">
+        <img id="cryopede" src="assets/entities/enemies/BonusMap1/cryopede.png">
+        <img id="drillice" src="assets/entities/enemies/BonusMap1/drillice.png">
+        <img id="frostling" src="assets/entities/enemies/BonusMap1/frostling.png">
+        <img id="frobat" src="assets/entities/enemies/BonusMap1/frobat.png">
+        <!-- bonusmap2 -->
+        <img id="mawrune" src="assets/entities/enemies/BonusMap2/mawrune.png">
+        <img id="sigilfly" src="assets/entities/enemies/BonusMap2/sigilfly.png">
+        <img id="golex" src="assets/entities/enemies/BonusMap2/golex.png">
+        <img id="voidserp" src="assets/entities/enemies/BonusMap2/voidserp.png">
+        <img id="oozel" src="assets/entities/enemies/BonusMap2/oozel.png">
+        <img id="runecko" src="assets/entities/enemies/BonusMap2/runecko.png">
+        <img id="runespider" src="assets/entities/enemies/BonusMap2/runespider.png">
+        <img id="sigilash" src="assets/entities/enemies/BonusMap2/sigilash.png">
+        <img id="wardrake" src="assets/entities/enemies/BonusMap2/wardrake.png">
+        <!-- bonusmap3 -->
+        <img id="plazer" src="assets/entities/enemies/BonusMap3/plazer.png">
+        <img id="veynoculus" src="assets/entities/enemies/BonusMap3/veynoculus.png">
+        <img id="crabula" src="assets/entities/enemies/BonusMap3/crabula.png">
+        <img id="johnny" src="assets/entities/enemies/BonusMap3/johnny.png">
+        <img id="spindle" src="assets/entities/enemies/BonusMap3/spindle.png">
+        <img id="borion" src="assets/entities/enemies/BonusMap3/borion.png">
+        <img id="vespion" src="assets/entities/enemies/BonusMap3/vespion.png">
+        <img id="nebulure" src="assets/entities/enemies/BonusMap3/nebulure.png">
+        <img id="oculith" src="assets/entities/enemies/BonusMap3/oculith.png">
+        <img id="lancer" src="assets/entities/enemies/BonusMap3/lancer.png">
+        <img id="astraider" src="assets/entities/enemies/BonusMap3/astraider.png">
+        <img id="frogula" src="assets/entities/enemies/BonusMap3/frogula.png">
+    <!-- cabin -->
+    <img id="map1cabin" src="assets/entities/cabin/map1cabin.png">
+    <img id="map2cabin" src="assets/entities/cabin/map2cabin.png">
+    <img id="map3submarine" src="assets/entities/cabin/map3submarine.png">
+    <img id="map4cabin" src="assets/entities/cabin/map4cabin.png">
+    <img id="map5cabin" src="assets/entities/cabin/map5cabin.png">
+    <img id="map6cabin" src="assets/entities/cabin/map6cabin.png">
+    <img id="map7cave" src="assets/entities/cabin/map7cave.png">
+    <img id="bonusmap1cabin" src="assets/entities/cabin/bonusmap1cabin.png">
+    <img id="bonusmap2cabin" src="assets/entities/cabin/bonusmap2cabin.png">
+    <img id="bonusmap3cabin" src="assets/entities/cabin/bonusmap3cabin.png">
+    <!-- power up -->
+    <img id="redpotion" src="assets/entities/powerUps/redpotion.png">
+    <img id="bluepotion" src="assets/entities/powerUps/bluepotion.png">
+    <img id="hourglass" src="assets/entities/powerUps/hourglass.png">
+    <img id="healthlive" src="assets/entities/powerUps/healthlive.png">
+    <img id="coin" src="assets/entities/powerUps/coin.png">
+    <img id="oxygenTank" src="assets/entities/powerUps/oxygenTank.png">
+    <!-- power down -->
+    <img id="iceDrink" src="assets/entities/powerDown/iceDrink.png">
+    <img id="iceCube" src="assets/entities/powerDown/iceCube.png">
+    <img id="cauldron" src="assets/entities/powerDown/cauldron.png">
+    <img id="blackhole" src="assets/entities/powerDown/blackhole.png">
+    <img id="confuse" src="assets/entities/powerDown/confuse.png">
+    <img id="deadSkull" src="assets/entities/powerDown/deadSkull.png">
+    <img id="carbonDioxideTank" src="assets/entities/powerDown/carbonDioxideTank.png">
+    <!-- random power -->
+    <img id="randomPower" src="assets/entities/powerUps/randomPower.png">
+<!-- map1 -->
+<img id="map1Background" src="assets/mapsBackground/Map1/map1Background.png">
+<img id="map1Ground" src="assets/mapsBackground/Map1/map1Ground.png">
+<img id="map1Zabby1" src="assets/mapsBackground/Map1/map1Zabby1.png">
+<img id="map1Zabby2" src="assets/mapsBackground/Map1/map1Zabby2.png">
+<img id="map1Zabby3" src="assets/mapsBackground/Map1/map1Zabby3.png">
+<img id="map1Rocks" src="assets/mapsBackground/Map1/map1Rocks.png">
+<img id="map1Bush" src="assets/mapsBackground/Map1/map1Bush.png">
+<img id="map1Trees1" src="assets/mapsBackground/Map1/map1Trees1.png">
+<img id="map1Trees2" src="assets/mapsBackground/Map1/map1Trees2.png">
+<img id="map1Trees3" src="assets/mapsBackground/Map1/map1Trees3.png">
+<img id="map1Trees4" src="assets/mapsBackground/Map1/map1Trees4.png">
+<img id="map1Trees5" src="assets/mapsBackground/Map1/map1Trees5.png">
+<img id="map1Trees6" src="assets/mapsBackground/Map1/map1Trees6.png">
+<img id="map1Trees7" src="assets/mapsBackground/Map1/map1Trees7.png">
+<!-- map2 -->
+<img id="map2Background" src="assets/mapsBackground/Map2/map2Background.png">
+<img id="map2BackgroundLayer1" src="assets/mapsBackground/Map2/map2BackgroundLayer1.png">
+<img id="map2Ground" src="assets/mapsBackground/Map2/map2Ground.png">
+<img id="map2Zabby1" src="assets/mapsBackground/Map2/map2Zabby1.png">
+<img id="map2Zabby2" src="assets/mapsBackground/Map2/map2Zabby2.png">
+<img id="map2Zabby3" src="assets/mapsBackground/Map2/map2Zabby3.png">
+<img id="map2Zabby4" src="assets/mapsBackground/Map2/map2Zabby4.png">
+<img id="map2Zabby5" src="assets/mapsBackground/Map2/map2Zabby5.png">
+<img id="map2Bones1" src="assets/mapsBackground/Map2/map2Bones1.png">
+<img id="map2Bones2" src="assets/mapsBackground/Map2/map2Bones2.png">
+<img id="map2Bones3" src="assets/mapsBackground/Map2/map2Bones3.png">
+<img id="map2Fence1" src="assets/mapsBackground/Map2/map2Fence1.png">
+<img id="map2Fence2" src="assets/mapsBackground/Map2/map2Fence2.png">
+<img id="map2Bushes1" src="assets/mapsBackground/Map2/map2Bushes1.png">
+<img id="map2Bushes2" src="assets/mapsBackground/Map2/map2Bushes2.png">
+<img id="map2Bushes3" src="assets/mapsBackground/Map2/map2Bushes3.png">
+<img id="map2Bushes4" src="assets/mapsBackground/Map2/map2Bushes4.png">
+<img id="map2WhiteMist" src="assets/mapsBackground/Map2/map2WhiteMist.png">
+<img id="map2Trees1" src="assets/mapsBackground/Map2/map2Trees1.png">
+<img id="map2Trees2" src="assets/mapsBackground/Map2/map2Trees2.png">
+<img id="map2Trees3" src="assets/mapsBackground/Map2/map2Trees3.png">
+<img id="map2Tombstone1" src="assets/mapsBackground/Map2/map2Tombstone1.png">
+<img id="map2Tombstone2" src="assets/mapsBackground/Map2/map2Tombstone2.png">
+<img id="map2Tombstone3" src="assets/mapsBackground/Map2/map2Tombstone3.png">
+<!-- map3 -->
+<img id="map3Background" src="assets/mapsBackground/Map3/map3Background.png">
+<img id="map3Ground" src="assets/mapsBackground/Map3/map3Ground.png">
+<img id="map3Zabby1" src="assets/mapsBackground/Map3/map3Zabby1.png">
+<img id="map3Zabby2" src="assets/mapsBackground/Map3/map3Zabby2.png">
+<img id="map3Zabby3" src="assets/mapsBackground/Map3/map3Zabby3.png">
+<img id="map3Zabby4" src="assets/mapsBackground/Map3/map3Zabby4.png">
+<img id="map3Zabby5" src="assets/mapsBackground/Map3/map3Zabby5.png">
+<img id="map3BackgroundRocks" src="assets/mapsBackground/Map3/map3BackgroundRocks.png">
+<img id="map3seaPlants1" src="assets/mapsBackground/Map3/map3seaPlants1.png">
+<img id="map3seaPlants2" src="assets/mapsBackground/Map3/map3seaPlants2.png">
+<img id="map3seaPlants3" src="assets/mapsBackground/Map3/map3seaPlants3.png">
+<img id="map3seaPlants4" src="assets/mapsBackground/Map3/map3seaPlants4.png">
+<img id="map3seaPlants5" src="assets/mapsBackground/Map3/map3seaPlants5.png">
+<img id="map3seaPlants6" src="assets/mapsBackground/Map3/map3seaPlants6.png">
+<img id="map3seaPlants7" src="assets/mapsBackground/Map3/map3seaPlants7.png">
+<img id="map3seaPlants8" src="assets/mapsBackground/Map3/map3seaPlants8.png">
+<img id="map3seaPlants9" src="assets/mapsBackground/Map3/map3seaPlants9.png">
+<!-- map4 -->
+<img id="map4Background" src="assets/mapsBackground/Map4/map4Background.png">
+<img id="map4Ground" src="assets/mapsBackground/Map4/map4Ground.png">
+<img id="map4Zabby1" src="assets/mapsBackground/Map4/map4Zabby1.png">
+<img id="map4Zabby2" src="assets/mapsBackground/Map4/map4Zabby2.png">
+<img id="map4Zabby3" src="assets/mapsBackground/Map4/map4Zabby3.png">
+<img id="map4Zabby4" src="assets/mapsBackground/Map4/map4Zabby4.png">
+<img id="map4Zabby5" src="assets/mapsBackground/Map4/map4Zabby5.png">
+<img id="map4Zabby6" src="assets/mapsBackground/Map4/map4Zabby6.png">
+<img id="map4BigVines1" src="assets/mapsBackground/Map4/map4BigVines1.png">
+<img id="map4BigVines2" src="assets/mapsBackground/Map4/map4BigVines2.png">
+<img id="map4BottomVines" src="assets/mapsBackground/Map4/map4BottomVines.png">
+<img id="map4TopVines1" src="assets/mapsBackground/Map4/map4TopVines1.png">
+<img id="map4TopVines2" src="assets/mapsBackground/Map4/map4TopVines2.png">
+<img id="map4Trees1" src="assets/mapsBackground/Map4/map4Trees1.png">
+<img id="map4Trees2" src="assets/mapsBackground/Map4/map4Trees2.png">
+<img id="map4Trees3" src="assets/mapsBackground/Map4/map4Trees3.png">
+<img id="map4Trees4" src="assets/mapsBackground/Map4/map4Trees4.png">
+<!-- map5 -->
+<img id="map5Background" src="assets/mapsBackground/Map5/map5Background.png">
+<img id="map5Zabby1" src="assets/mapsBackground/Map5/map5Zabby1.png">
+<img id="map5Zabby2" src="assets/mapsBackground/Map5/map5Zabby2.png">
+<img id="map5Zabby3" src="assets/mapsBackground/Map5/map5Zabby3.png">
+<img id="map5Zabby4" src="assets/mapsBackground/Map5/map5Zabby4.png">
+<img id="map5Ground" src="assets/mapsBackground/Map5/map5Ground.png">
+<img id="map5Flowers1" src="assets/mapsBackground/Map5/map5Flowers1.png">
+<img id="map5Flowers2" src="assets/mapsBackground/Map5/map5Flowers2.png">
+<img id="map5Bush1" src="assets/mapsBackground/Map5/map5Bush1.png">
+<img id="map5Bush2" src="assets/mapsBackground/Map5/map5Bush2.png">
+<img id="map5Trees1" src="assets/mapsBackground/Map5/map5Trees1.png">
+<img id="map5Trees2" src="assets/mapsBackground/Map5/map5Trees2.png">
+<img id="map5Trees3" src="assets/mapsBackground/Map5/map5Trees3.png">
+<img id="map5Trees4" src="assets/mapsBackground/Map5/map5Trees4.png">
+<img id="map5BigSunflowers1" src="assets/mapsBackground/Map5/map5BigSunflowers1.png">
+<img id="map5BigSunflowers2" src="assets/mapsBackground/Map5/map5BigSunflowers2.png">
+<img id="map5TallGrass" src="assets/mapsBackground/Map5/map5TallGrass.png">
+<img id="map5Cattails" src="assets/mapsBackground/Map5/map5Cattails.png">
+<!-- map6 -->
+<img id="map6Background" src="assets/mapsBackground/Map6/map6Background.png">
+<img id="map6Ground" src="assets/mapsBackground/Map6/map6Ground.png">
+<img id="map6Zabby1" src="assets/mapsBackground/Map6/map6Zabby1.png">
+<img id="map6Zabby2" src="assets/mapsBackground/Map6/map6Zabby2.png">
+<img id="map6Zabby3" src="assets/mapsBackground/Map6/map6Zabby3.png">
+<img id="map6Grass" src="assets/mapsBackground/Map6/map6Grass.png">
+<img id="map6SmallMushrooms1" src="assets/mapsBackground/Map6/map6SmallMushrooms1.png">
+<img id="map6SmallMushrooms2" src="assets/mapsBackground/Map6/map6SmallMushrooms2.png">
+<img id="map6BigMushrooms" src="assets/mapsBackground/Map6/map6BigMushrooms.png">
+<img id="map6DeadBranches1" src="assets/mapsBackground/Map6/map6DeadBranches1.png">
+<img id="map6DeadBranches2" src="assets/mapsBackground/Map6/map6DeadBranches2.png">
+<img id="map6Trees1" src="assets/mapsBackground/Map6/map6Trees1.png">
+<img id="map6Trees2" src="assets/mapsBackground/Map6/map6Trees2.png">
+<img id="map6Trees3" src="assets/mapsBackground/Map6/map6Trees3.png">
+<img id="map6Trees4" src="assets/mapsBackground/Map6/map6Trees4.png">
+<img id="map6Rocks1" src="assets/mapsBackground/Map6/map6Rocks1.png">
+<img id="map6Rocks2" src="assets/mapsBackground/Map6/map6Rocks2.png">
+<img id="map6GreenMist" src="assets/mapsBackground/Map6/map6GreenMist.png">
+<!-- map7 -->
+<img id="map7Background" src="assets/mapsBackground/Map7/map7Background.png">
+<img id="map7Ground" src="assets/mapsBackground/Map7/map7Ground.png">
+<img id="map7Zabby1" src="assets/mapsBackground/Map7/map7Zabby1.png">
+<img id="map7Zabby2" src="assets/mapsBackground/Map7/map7Zabby2.png">
+<img id="map7Zabby3" src="assets/mapsBackground/Map7/map7Zabby3.png">
+<img id="map7Zabby4" src="assets/mapsBackground/Map7/map7Zabby4.png">
+<img id="map7Zabby5" src="assets/mapsBackground/Map7/map7Zabby5.png">
+<img id="map7VolcanoLayer1" src="assets/mapsBackground/Map7/map7VolcanoLayer1.png">
+<img id="map7VolcanoLayer2" src="assets/mapsBackground/Map7/map7VolcanoLayer2.png">
+<img id="map7VolcanoLayer3" src="assets/mapsBackground/Map7/map7VolcanoLayer3.png">
+<img id="map7VolcanoLayer4" src="assets/mapsBackground/Map7/map7VolcanoLayer4.png">
+<img id="map7VolcanoLayer5" src="assets/mapsBackground/Map7/map7VolcanoLayer5.png">
+<img id="map7spikeStones" src="assets/mapsBackground/Map7/map7spikeStones.png">
+<img id="map7rocks1" src="assets/mapsBackground/Map7/map7rocks1.png">
+<img id="map7rocks2" src="assets/mapsBackground/Map7/map7rocks2.png">
+<img id="map7rocks3" src="assets/mapsBackground/Map7/map7rocks3.png">
+<img id="map7rocks4" src="assets/mapsBackground/Map7/map7rocks4.png">
+<img id="map7cactus" src="assets/mapsBackground/Map7/map7cactus.png">
+<!-- bonusmap1 -->
+<img id="bonusMap1Background" src="assets/mapsBackground/BonusMap1/bonusMap1Background.png">
+<img id="bonusMap1Ground" src="assets/mapsBackground/BonusMap1/bonusMap1Ground.png">
+<img id="bonusMap1Zabby1" src="assets/mapsBackground/BonusMap1/bonusMap1Zabby1.png">
+<img id="bonusMap1Zabby2" src="assets/mapsBackground/BonusMap1/bonusMap1Zabby2.png">
+<img id="bonusMap1Zabby3" src="assets/mapsBackground/BonusMap1/bonusMap1Zabby3.png">
+<img id="bonusMap1Zabby4" src="assets/mapsBackground/BonusMap1/bonusMap1Zabby4.png">
+<img id="bonusMap1TopIcicles" src="assets/mapsBackground/BonusMap1/bonusMap1TopIcicles.png">
+<img id="bonusMap1IceSpikes" src="assets/mapsBackground/BonusMap1/bonusMap1IceSpikes.png">
+<img id="bonusMap1IceRocks1" src="assets/mapsBackground/BonusMap1/bonusMap1IceRocks1.png">
+<img id="bonusMap1IceRocks2" src="assets/mapsBackground/BonusMap1/bonusMap1IceRocks2.png">
+<img id="bonusMap1IceRings" src="assets/mapsBackground/BonusMap1/bonusMap1IceRings.png">
+<img id="bonusMap1BigIceCrystal" src="assets/mapsBackground/BonusMap1/bonusMap1BigIceCrystal.png">
+<!-- bonusmap2 -->
+<img id="bonusMap2Background" src="assets/mapsBackground/BonusMap2/bonusMap2Background.png">
+<img id="bonusMap2Ground" src="assets/mapsBackground/BonusMap2/bonusMap2Ground.png">
+<img id="bonusMap2Zabby1" src="assets/mapsBackground/BonusMap2/bonusMap2Zabby1.png">
+<img id="bonusMap2Zabby2" src="assets/mapsBackground/BonusMap2/bonusMap2Zabby2.png">
+<img id="bonusMap2Zabby3" src="assets/mapsBackground/BonusMap2/bonusMap2Zabby3.png">
+<img id="bonusMap2Zabby4" src="assets/mapsBackground/BonusMap2/bonusMap2Zabby4.png">
+<img id="bonusMap2SpikeRocks" src="assets/mapsBackground/BonusMap2/bonusMap2SpikeRocks.png">
+<img id="bonusMap2RockLayer1" src="assets/mapsBackground/BonusMap2/bonusMap2RockLayer1.png">
+<img id="bonusMap2RockLayer2" src="assets/mapsBackground/BonusMap2/bonusMap2RockLayer2.png">
+<img id="bonusMap2RockLayer3" src="assets/mapsBackground/BonusMap2/bonusMap2RockLayer3.png">
+<img id="bonusMap2RockLayer4" src="assets/mapsBackground/BonusMap2/bonusMap2RockLayer4.png">
+<img id="bonusMap2RockLayer5" src="assets/mapsBackground/BonusMap2/bonusMap2RockLayer5.png">
+<img id="bonusMap2CrypticRocks1" src="assets/mapsBackground/BonusMap2/bonusMap2CrypticRocks1.png">
+<img id="bonusMap2CrypticRocks2" src="assets/mapsBackground/BonusMap2/bonusMap2CrypticRocks2.png">
+<img id="bonusMap2DeadTrees" src="assets/mapsBackground/BonusMap2/bonusMap2DeadTrees.png">
+<img id="bonusMap2RedMist" src="assets/mapsBackground/BonusMap2/bonusMap2RedMist.png">
+<!-- bonusmap3 -->
+<img id="bonusMap3Background" src="assets/mapsBackground/BonusMap3/bonusMap3Background.png">
+<img id="bonusMap3Ground" src="assets/mapsBackground/BonusMap3/bonusMap3Ground.png">
+<img id="bonusMap3Zabby1" src="assets/mapsBackground/BonusMap3/bonusMap3Zabby1.png">
+<img id="bonusMap3Zabby2" src="assets/mapsBackground/BonusMap3/bonusMap3Zabby2.png">
+<img id="bonusMap3Zabby3" src="assets/mapsBackground/BonusMap3/bonusMap3Zabby3.png">
+<img id="bonusMap3Zabby4" src="assets/mapsBackground/BonusMap3/bonusMap3Zabby4.png">
+<img id="bonusMap3Zabby5" src="assets/mapsBackground/BonusMap3/bonusMap3Zabby5.png">
+<img id="bonusMap3Zabby6" src="assets/mapsBackground/BonusMap3/bonusMap3Zabby6.png">
+<img id="bonusMap3Stars" src="assets/mapsBackground/BonusMap3/bonusMap3Stars.png">
+<img id="bonusMap3PurpleSpiral" src="assets/mapsBackground/BonusMap3/bonusMap3PurpleSpiral.png">
+<img id="bonusMap3Nebula" src="assets/mapsBackground/BonusMap3/bonusMap3Nebula.png">
+<img id="bonusMap3Planets1" src="assets/mapsBackground/BonusMap3/bonusMap3Planets1.png">
+<img id="bonusMap3Planets2" src="assets/mapsBackground/BonusMap3/bonusMap3Planets2.png">
+<img id="bonusMap3Planets3" src="assets/mapsBackground/BonusMap3/bonusMap3Planets3.png">
+<img id="bonusMap3Planets4" src="assets/mapsBackground/BonusMap3/bonusMap3Planets4.png">
+<img id="bonusMap3Planets5" src="assets/mapsBackground/BonusMap3/bonusMap3Planets5.png">
+<img id="bonusMap3Planets6" src="assets/mapsBackground/BonusMap3/bonusMap3Planets6.png">
+<!-- secondaryImageLayers -->
+    <!-- fish -->
+    <img id="jellyfish" src="assets/mapsBackground/secondaryImageLayers/fish/jellyfish.png">
+    <img id="fish" src="assets/mapsBackground/secondaryImageLayers/fish/fish.png">
+    <img id="fish2" src="assets/mapsBackground/secondaryImageLayers/fish/fish2.png">
+    <img id="fish3" src="assets/mapsBackground/secondaryImageLayers/fish/fish3.png">
+    <img id="fish4" src="assets/mapsBackground/secondaryImageLayers/fish/fish4.png">
+    <img id="fish5" src="assets/mapsBackground/secondaryImageLayers/fish/fish5.png">
+    <img id="fish6" src="assets/mapsBackground/secondaryImageLayers/fish/fish6.png">
+    <img id="fish7" src="assets/mapsBackground/secondaryImageLayers/fish/fish7.png">
+    <img id="fish8" src="assets/mapsBackground/secondaryImageLayers/fish/fish8.png">
+    <img id="fish9" src="assets/mapsBackground/secondaryImageLayers/fish/fish9.png">
+    <img id="fish10" src="assets/mapsBackground/secondaryImageLayers/fish/fish10.png">
+    <img id="fish11" src="assets/mapsBackground/secondaryImageLayers/fish/fish11.png">
+    <img id="shark" src="assets/mapsBackground/secondaryImageLayers/fish/shark.png">
+    <img id="whale" src="assets/mapsBackground/secondaryImageLayers/fish/whale.png">
+    <!-- dragon -->
+    <img id="dragonSilhouette" src="assets/mapsBackground/secondaryImageLayers/dragon/dragonSilhouette.png">
+    <!-- meteor -->
+    <img id="meteorBackground" src="assets/mapsBackground/secondaryImageLayers/meteor/meteorBackground.png">
+    <!-- ink -->
+    <img id="paint_splatter_1" src="assets/mapsBackground/secondaryImageLayers/ink/paint-splatter-1.png">
+    <img id="paint_splatter_2" src="assets/mapsBackground/secondaryImageLayers/ink/paint-splatter-2.png">
+    <img id="paint_splatter_3" src="assets/mapsBackground/secondaryImageLayers/ink/paint-splatter-3.png">
+    <img id="paint_splatter_4" src="assets/mapsBackground/secondaryImageLayers/ink/paint-splatter-4.png">
+    <img id="paint_splatter_5" src="assets/mapsBackground/secondaryImageLayers/ink/paint-splatter-5.png">
+    <img id="paint_splatter_6" src="assets/mapsBackground/secondaryImageLayers/ink/paint-splatter-6.png">
+    <img id="paint_splatter_7" src="assets/mapsBackground/secondaryImageLayers/ink/paint-splatter-7.png">
+    <img id="paint_splatter_8" src="assets/mapsBackground/secondaryImageLayers/ink/paint-splatter-8.png">
+    <img id="paint_splatter_9" src="assets/mapsBackground/secondaryImageLayers/ink/paint-splatter-9.png">
+    <img id="paint_splatter_10" src="assets/mapsBackground/secondaryImageLayers/ink/paint-splatter-10.png">
+    <img id="paint_splatter_11" src="assets/mapsBackground/secondaryImageLayers/ink/paint-splatter-11.png">
+    <img id="paint_splatter_12" src="assets/mapsBackground/secondaryImageLayers/ink/paint-splatter-12.png">
+    <img id="paint_splatter_13" src="assets/mapsBackground/secondaryImageLayers/ink/paint-splatter-13.png">
+    <img id="paint_splatter_14" src="assets/mapsBackground/secondaryImageLayers/ink/paint-splatter-14.png">
+    <img id="paint_splatter_15" src="assets/mapsBackground/secondaryImageLayers/ink/paint-splatter-15.png">
+    <img id="paint_splatter_16" src="assets/mapsBackground/secondaryImageLayers/ink/paint-splatter-16.png">
+    <img id="paint_splatter_17" src="assets/mapsBackground/secondaryImageLayers/ink/paint-splatter-17.png">
+    <img id="paint_splatter_18" src="assets/mapsBackground/secondaryImageLayers/ink/paint-splatter-18.png">
+<!-- collision animations -->
+<img id="singleCoin" src="assets/collisionAnimations/singleCoin.png">
+<img id="collisionAnimation" src="assets/collisionAnimations/collisionAnimation.png">
+<img id="explosionCollisionAnimation" src="assets/collisionAnimations/explosionCollisionAnimation.png">
+<img id="meteorExplosion" src="assets/collisionAnimations/meteorExplosion.png">
+<img id="asteroidExplosion" src="assets/collisionAnimations/asteroidExplosion.png">
+<img id="electricityCollision" src="assets/collisionAnimations/electricityCollision.png">
+<img id="darkExplosion" src="assets/collisionAnimations/darkExplosion.png">
+<img id="redFireballCollision" src="assets/collisionAnimations/redFireballCollision.png">
+<img id="purpleFireballCollision" src="assets/collisionAnimations/purpleFireballCollision.png">
+<img id="purpleThunderCollision" src="assets/collisionAnimations/purpleThunderCollision.png">
+<img id="blueCollisionAnimation" src="assets/collisionAnimations/blueCollisionAnimation.png">
+<img id="poisonSpitSplash" src="assets/collisionAnimations/poisonSpitSplash.png">
+<img id="poisonDropCollision" src="assets/collisionAnimations/poisonDropCollision.png">
+<img id="blackInk" src="assets/collisionAnimations/blackInk.png">
+<img id="inkBombCollision" src="assets/collisionAnimations/inkBombCollision.png">
+<img id="blood" src="assets/collisionAnimations/blood.png">
+<img id="raindropSplash" src="assets/collisionAnimations/raindropSplash.png">
+<img id="poisonDropGroundCollision" src="assets/collisionAnimations/poisonDropGroundCollision.png">
+<img id="icyStormBallCollision" src="assets/collisionAnimations/icyStormBallCollision.png">
+<img id="iceSlashCollision" src="assets/collisionAnimations/iceSlashCollision.png">
+<img id="iceTrailCollision" src="assets/collisionAnimations/iceTrailCollision.png">
+<img id="spinningIceBallsCollision" src="assets/collisionAnimations/spinningIceBallsCollision.png">
+<img id="pointyIcicleShardCollision" src="assets/collisionAnimations/pointyIcicleShardCollision.png">
+<img id="undergroundIcicleCollision" src="assets/collisionAnimations/undergroundIcicleCollision.png">
+<img id="galacticSpikeCollision" src="assets/collisionAnimations/galacticSpikeCollision.png">
+<img id="poisonousOrbCollision" src="assets/collisionAnimations/poisonousOrbCollision.png">
+<!-- cutscene images -->
+    <!-- background -->
+        <!-- chapters -->
+        <img id="chapter1" src="assets/cutscenes/background/chapters/chapter1.png">
+        <img id="chapter2" src="assets/cutscenes/background/chapters/chapter2.png">
+        <img id="chapter3" src="assets/cutscenes/background/chapters/chapter3.png">
+        <img id="chapter4" src="assets/cutscenes/background/chapters/chapter4.png">
+        <img id="chapter5" src="assets/cutscenes/background/chapters/chapter5.png">
+        <img id="chapter6" src="assets/cutscenes/background/chapters/chapter6.png">
+        <img id="chapter7" src="assets/cutscenes/background/chapters/chapter7.png">
+        <img id="bonusChapter1" src="assets/cutscenes/background/chapters/bonusChapter1.png">
+        <img id="bonusChapter2" src="assets/cutscenes/background/chapters/bonusChapter2.png">
+        <img id="bonusChapter3" src="assets/cutscenes/background/chapters/bonusChapter3.png">
+        <!-- general images -->
+        <img id="blackBackground" src="assets/cutscenes/background/blackBackground.png">
+        <img id="madeByDanial" src="assets/cutscenes/background/madeByDanial.png">
+        <img id="toBeContinued" src="assets/cutscenes/background/toBeContinued.png">
+        <!-- inside cabin -->
+        <img id="map1InsideCabin" src="assets/cutscenes/background/insideCabin/map1InsideCabin.png">
+        <img id="map1InsideCabinNight" src="assets/cutscenes/background/insideCabin/map1InsideCabinNight.png">
+        <img id="map2InsideCabin" src="assets/cutscenes/background/insideCabin/map2InsideCabin.png">
+        <img id="map2InsideCabinNight" src="assets/cutscenes/background/insideCabin/map2InsideCabinNight.png">
+        <img id="map3InsideSubmarine" src="assets/cutscenes/background/insideCabin/map3InsideSubmarine.png">
+        <img id="map4InsideCabin" src="assets/cutscenes/background/insideCabin/map4InsideCabin.png">
+        <img id="map5InsideCabin" src="assets/cutscenes/background/insideCabin/map5InsideCabin.png">
+        <img id="map6InsideCabin" src="assets/cutscenes/background/insideCabin/map6InsideCabin.png">
+        <img id="bonusMap1InsideCabin" src="assets/cutscenes/background/insideCabin/bonusMap1InsideCabin.png">
+        <img id="bonusMap2InsideCabin" src="assets/cutscenes/background/insideCabin/bonusMap2InsideCabin.png">
+        <img id="bonusMap3InsideCabin" src="assets/cutscenes/background/insideCabin/bonusMap3InsideCabin.png">
+        <!-- dream -->
+        <img id="dreamLight1" src="assets/cutscenes/background/dream/dreamLight1.png">
+        <img id="dreamLight2" src="assets/cutscenes/background/dream/dreamLight2.png">
+        <img id="dreamLight3" src="assets/cutscenes/background/dream/dreamLight3.png">
+        <img id="dreamLight4" src="assets/cutscenes/background/dream/dreamLight4.png">
+        <img id="dreamLight5" src="assets/cutscenes/background/dream/dreamLight5.png">
+        <img id="dreamLight6" src="assets/cutscenes/background/dream/dreamLight6.png">
+        <img id="dreamLight7" src="assets/cutscenes/background/dream/dreamLight7.png">
+        <img id="dreamDark1" src="assets/cutscenes/background/dream/dreamDark1.png">
+        <img id="dreamDark2" src="assets/cutscenes/background/dream/dreamDark2.png">
+        <img id="dreamDark3" src="assets/cutscenes/background/dream/dreamDark3.png">
+        <img id="dreamDark4" src="assets/cutscenes/background/dream/dreamDark4.png">
+        <img id="dreamDark5" src="assets/cutscenes/background/dream/dreamDark5.png">
+        <img id="dreamDark6" src="assets/cutscenes/background/dream/dreamDark6.png">
+        <!-- map1 images -->
+        <img id="map1crypticTokenWallpaper" src="assets/cutscenes/background/map1/map1crypticTokenWallpaper.png">
+        <img id="map1crypticTokenWar" src="assets/cutscenes/background/map1/map1crypticTokenWar.png">
+        <img id="map1KingsBedroom" src="assets/cutscenes/background/map1/map1KingsBedroom.png">
+        <img id="map1Lab" src="assets/cutscenes/background/map1/map1Lab.png">
+        <img id="map1outsideCastleDoor" src="assets/cutscenes/background/map1/map1outsideCastleDoor.png">
+        <img id="map1outsideLakeAndTrees" src="assets/cutscenes/background/map1/map1outsideLakeAndTrees.png">
+        <img id="map1SafeRoom" src="assets/cutscenes/background/map1/map1SafeRoom.png">
+        <img id="map1SafeRoomBroken" src="assets/cutscenes/background/map1/map1SafeRoomBroken.png">
+        <img id="map1TentFireplace" src="assets/cutscenes/background/map1/map1TentFireplace.png">
+        <!-- map2 images -->
+        <img id="map2outsideCabin" src="assets/cutscenes/background/map2/map2outsideCabin.png">
+        <!-- map3 images -->
+        <img id="map3ForestRiver" src="assets/cutscenes/background/map3/map3ForestRiver.png">
+        <img id="map3OutsideCabin" src="assets/cutscenes/background/map3/map3OutsideCabin.png">
+        <img id="map3Sorcerer" src="assets/cutscenes/background/map3/map3Sorcerer.png">
+        <!-- map4 images -->
+        <img id="map4beginningForestView" src="assets/cutscenes/background/map4/map4beginningForestView.png">
+        <img id="map4CloningLab" src="assets/cutscenes/background/map4/map4CloningLab.png">
+        <img id="map4ElyvorgFlames" src="assets/cutscenes/background/map4/map4ElyvorgFlames.png">
+        <img id="map4EvilElyvorg" src="assets/cutscenes/background/map4/map4EvilElyvorg.png">
+        <img id="map4footsteps" src="assets/cutscenes/background/map4/map4footsteps.png">
+        <img id="map4BrokenGlassChamber" src="assets/cutscenes/background/map4/map4BrokenGlassChamber.png">
+        <!-- map5 images -->
+        <img id="map5InsideGlassChamber" src="assets/cutscenes/background/map5/map5InsideGlassChamber.png">
+        <!-- map6 images -->
+        <img id="map6OperatingBed" src="assets/cutscenes/background/map6/map6OperatingBed.png">
+        <!-- map7 images -->
+        <img id="map7ElyvorgInsideCave" src="assets/cutscenes/background/map7/map7ElyvorgInsideCave.png">
+        <img id="map7EnteringVolcanoZone" src="assets/cutscenes/background/map7/map7EnteringVolcanoZone.png">
+        <img id="map7FiredogEnteringCave" src="assets/cutscenes/background/map7/map7FiredogEnteringCave.png">
+        <img id="map7FiredogFurtherIntoTheCave" src="assets/cutscenes/background/map7/map7FiredogFurtherIntoTheCave.png">
+        <img id="map7TemporalTimber1" src="assets/cutscenes/background/map7/map7TemporalTimber1.png">
+        <img id="map7TemporalTimber2" src="assets/cutscenes/background/map7/map7TemporalTimber2.png">
+        <img id="map7TemporalTimber3" src="assets/cutscenes/background/map7/map7TemporalTimber3.png">
+        <img id="map7TemporalTimberActive" src="assets/cutscenes/background/map7/map7TemporalTimberActive.png">
+        <img id="map7TemporalTimberLocation" src="assets/cutscenes/background/map7/map7TemporalTimberLocation.png">
+        <!-- bonusMap1 -->
+        <img id="bonusMap1CaveEntrance" src="assets/cutscenes/background/bonusMap1/bonusMap1CaveEntrance.png">
+        <img id="bonusMap1Village" src="assets/cutscenes/background/bonusMap1/bonusMap1Village.png">
+        <!-- bonusMap2 -->
+        <img id="bonusMap2FissureRockCloseUp" src="assets/cutscenes/background/bonusMap2/bonusMap2FissureRockCloseUp.png">
+        <img id="bonusMap2GroundFissures" src="assets/cutscenes/background/bonusMap2/bonusMap2GroundFissures.png">
+        <img id="bonusMap2InsideFissures" src="assets/cutscenes/background/bonusMap2/bonusMap2InsideFissures.png">
+        <img id="bonusMap2OutsideCabinWindow" src="assets/cutscenes/background/bonusMap2/bonusMap2OutsideCabinWindow.png">
+        <img id="bonusMap2PortalEnergy" src="assets/cutscenes/background/bonusMap2/bonusMap2PortalEnergy.png">
+        <img id="bonusMap2Tsunami" src="assets/cutscenes/background/bonusMap2/bonusMap2Tsunami.png">
+        <img id="bonusMap2WoodsForest" src="assets/cutscenes/background/bonusMap2/bonusMap2WoodsForest.png">
+        <img id="bonusMap2WritingsEnergyLeak" src="assets/cutscenes/background/bonusMap2/bonusMap2WritingsEnergyLeak.png">
+        <!-- bonusMap3 -->
+        <img id="bonusMap3AnchoredPortal" src="assets/cutscenes/background/bonusMap3/bonusMap3AnchoredPortal.png">
+        <img id="bonusMap3AnchoredPortalDestroyed" src="assets/cutscenes/background/bonusMap3/bonusMap3AnchoredPortalDestroyed.png">
+        <img id="bonusMap3ForestCloseUp" src="assets/cutscenes/background/bonusMap3/bonusMap3ForestCloseUp.png">
+        <img id="bonusMap3ForestCloseUp2" src="assets/cutscenes/background/bonusMap3/bonusMap3ForestCloseUp2.png">
+        <img id="bonusMap3InsidePortal" src="assets/cutscenes/background/bonusMap3/bonusMap3InsidePortal.png">
+        <img id="bonusMap3PortalEnergy" src="assets/cutscenes/background/bonusMap3/bonusMap3PortalEnergy.png">
+        <img id="bonusMap3PortalDestroyed" src="assets/cutscenes/background/bonusMap3/bonusMap3PortalDestroyed.png">
+    <!-- normal images -->
+    <img id="scrollLetterMessageGaladon" src="assets/cutscenes/scrollLetterMessageGaladon.png">
+    <img id="crypticTokenShining" src="assets/cutscenes/crypticTokenShining.png">
+    <img id="reminderToSkipWithTab" src="assets/cutscenes/reminderToSkipWithTab.png">
+    <img id="enterToTalkToPenguini" src="assets/cutscenes/enterToTalkToPenguini.png">
+    <!-- character images -->
+        <!-- firedog images -->
+            <!-- default images -->
+            <img id="firedogHappy" src="assets/cutscenes/characterImages/Firedog/skins/default/firedogHappy.png">
+            <img id="firedogUpset" src="assets/cutscenes/characterImages/Firedog/skins/default/firedogUpset.png">
+            <img id="firedogAngry" src="assets/cutscenes/characterImages/Firedog/skins/default/firedogAngry.png">
+            <img id="firedogPhew" src="assets/cutscenes/characterImages/Firedog/skins/default/firedogPhew.png">
+            <img id="firedogTired" src="assets/cutscenes/characterImages/Firedog/skins/default/firedogTired.png">
+            <img id="firedogHeadache" src="assets/cutscenes/characterImages/Firedog/skins/default/firedogHeadache.png">
+            <img id="firedogCry" src="assets/cutscenes/characterImages/Firedog/skins/default/firedogCry.png">
+            <img id="firedogCry2" src="assets/cutscenes/characterImages/Firedog/skins/default/firedogCry2.png">
+            <img id="firedogSad" src="assets/cutscenes/characterImages/Firedog/skins/default/firedogSad.png">
+            <img id="firedogNormal" src="assets/cutscenes/characterImages/Firedog/skins/default/firedogNormal.png">
+            <img id="firedogCurious" src="assets/cutscenes/characterImages/Firedog/skins/default/firedogCurious.png">
+            <img id="firedogSurprised" src="assets/cutscenes/characterImages/Firedog/skins/default/firedogSurprised.png">
+            <img id="firedogDiscomfort" src="assets/cutscenes/characterImages/Firedog/skins/default/firedogDiscomfort.png">
+            <img id="firedogSigh" src="assets/cutscenes/characterImages/Firedog/skins/default/firedogSigh.png">
+            <img id="firedogSmile" src="assets/cutscenes/characterImages/Firedog/skins/default/firedogSmile.png">
+            <!-- shiny images -->
+            <img id="shinyfiredogHappy" src="assets/cutscenes/characterImages/Firedog/skins/shiny/shinyfiredogHappy.png">
+            <img id="shinyfiredogUpset" src="assets/cutscenes/characterImages/Firedog/skins/shiny/shinyfiredogUpset.png">
+            <img id="shinyfiredogAngry" src="assets/cutscenes/characterImages/Firedog/skins/shiny/shinyfiredogAngry.png">
+            <img id="shinyfiredogPhew" src="assets/cutscenes/characterImages/Firedog/skins/shiny/shinyfiredogPhew.png">
+            <img id="shinyfiredogTired" src="assets/cutscenes/characterImages/Firedog/skins/shiny/shinyfiredogTired.png">
+            <img id="shinyfiredogHeadache" src="assets/cutscenes/characterImages/Firedog/skins/shiny/shinyfiredogHeadache.png">
+            <img id="shinyfiredogCry" src="assets/cutscenes/characterImages/Firedog/skins/shiny/shinyfiredogCry.png">
+            <img id="shinyfiredogCry2" src="assets/cutscenes/characterImages/Firedog/skins/shiny/shinyfiredogCry2.png">
+            <img id="shinyfiredogSad" src="assets/cutscenes/characterImages/Firedog/skins/shiny/shinyfiredogSad.png">
+            <img id="shinyfiredogNormal" src="assets/cutscenes/characterImages/Firedog/skins/shiny/shinyfiredogNormal.png">
+            <img id="shinyfiredogCurious" src="assets/cutscenes/characterImages/Firedog/skins/shiny/shinyfiredogCurious.png">
+            <img id="shinyfiredogSurprised" src="assets/cutscenes/characterImages/Firedog/skins/shiny/shinyfiredogSurprised.png">
+            <img id="shinyfiredogDiscomfort" src="assets/cutscenes/characterImages/Firedog/skins/shiny/shinyfiredogDiscomfort.png">
+            <img id="shinyfiredogSigh" src="assets/cutscenes/characterImages/Firedog/skins/shiny/shinyfiredogSigh.png">
+            <img id="shinyfiredogSmile" src="assets/cutscenes/characterImages/Firedog/skins/shiny/shinyfiredogSmile.png">
+            <!-- midnightSteel images -->
+            <img id="midnightSteelfiredogHappy" src="assets/cutscenes/characterImages/Firedog/skins/midnightSteel/midnightSteelfiredogHappy.png">
+            <img id="midnightSteelfiredogUpset" src="assets/cutscenes/characterImages/Firedog/skins/midnightSteel/midnightSteelfiredogUpset.png">
+            <img id="midnightSteelfiredogAngry" src="assets/cutscenes/characterImages/Firedog/skins/midnightSteel/midnightSteelfiredogAngry.png">
+            <img id="midnightSteelfiredogPhew" src="assets/cutscenes/characterImages/Firedog/skins/midnightSteel/midnightSteelfiredogPhew.png">
+            <img id="midnightSteelfiredogTired" src="assets/cutscenes/characterImages/Firedog/skins/midnightSteel/midnightSteelfiredogTired.png">
+            <img id="midnightSteelfiredogHeadache" src="assets/cutscenes/characterImages/Firedog/skins/midnightSteel/midnightSteelfiredogHeadache.png">
+            <img id="midnightSteelfiredogCry" src="assets/cutscenes/characterImages/Firedog/skins/midnightSteel/midnightSteelfiredogCry.png">
+            <img id="midnightSteelfiredogCry2" src="assets/cutscenes/characterImages/Firedog/skins/midnightSteel/midnightSteelfiredogCry2.png">
+            <img id="midnightSteelfiredogSad" src="assets/cutscenes/characterImages/Firedog/skins/midnightSteel/midnightSteelfiredogSad.png">
+            <img id="midnightSteelfiredogNormal" src="assets/cutscenes/characterImages/Firedog/skins/midnightSteel/midnightSteelfiredogNormal.png">
+            <img id="midnightSteelfiredogCurious" src="assets/cutscenes/characterImages/Firedog/skins/midnightSteel/midnightSteelfiredogCurious.png">
+            <img id="midnightSteelfiredogSurprised" src="assets/cutscenes/characterImages/Firedog/skins/midnightSteel/midnightSteelfiredogSurprised.png">
+            <img id="midnightSteelfiredogDiscomfort" src="assets/cutscenes/characterImages/Firedog/skins/midnightSteel/midnightSteelfiredogDiscomfort.png">
+            <img id="midnightSteelfiredogSigh" src="assets/cutscenes/characterImages/Firedog/skins/midnightSteel/midnightSteelfiredogSigh.png">
+            <img id="midnightSteelfiredogSmile" src="assets/cutscenes/characterImages/Firedog/skins/midnightSteel/midnightSteelfiredogSmile.png">
+            <!-- sunsetIron images -->
+            <img id="sunsetIronfiredogHappy" src="assets/cutscenes/characterImages/Firedog/skins/sunsetIron/sunsetIronfiredogHappy.png">
+            <img id="sunsetIronfiredogUpset" src="assets/cutscenes/characterImages/Firedog/skins/sunsetIron/sunsetIronfiredogUpset.png">
+            <img id="sunsetIronfiredogAngry" src="assets/cutscenes/characterImages/Firedog/skins/sunsetIron/sunsetIronfiredogAngry.png">
+            <img id="sunsetIronfiredogPhew" src="assets/cutscenes/characterImages/Firedog/skins/sunsetIron/sunsetIronfiredogPhew.png">
+            <img id="sunsetIronfiredogTired" src="assets/cutscenes/characterImages/Firedog/skins/sunsetIron/sunsetIronfiredogTired.png">
+            <img id="sunsetIronfiredogHeadache" src="assets/cutscenes/characterImages/Firedog/skins/sunsetIron/sunsetIronfiredogHeadache.png">
+            <img id="sunsetIronfiredogCry" src="assets/cutscenes/characterImages/Firedog/skins/sunsetIron/sunsetIronfiredogCry.png">
+            <img id="sunsetIronfiredogCry2" src="assets/cutscenes/characterImages/Firedog/skins/sunsetIron/sunsetIronfiredogCry2.png">
+            <img id="sunsetIronfiredogSad" src="assets/cutscenes/characterImages/Firedog/skins/sunsetIron/sunsetIronfiredogSad.png">
+            <img id="sunsetIronfiredogNormal" src="assets/cutscenes/characterImages/Firedog/skins/sunsetIron/sunsetIronfiredogNormal.png">
+            <img id="sunsetIronfiredogCurious" src="assets/cutscenes/characterImages/Firedog/skins/sunsetIron/sunsetIronfiredogCurious.png">
+            <img id="sunsetIronfiredogSurprised" src="assets/cutscenes/characterImages/Firedog/skins/sunsetIron/sunsetIronfiredogSurprised.png">
+            <img id="sunsetIronfiredogDiscomfort" src="assets/cutscenes/characterImages/Firedog/skins/sunsetIron/sunsetIronfiredogDiscomfort.png">
+            <img id="sunsetIronfiredogSigh" src="assets/cutscenes/characterImages/Firedog/skins/sunsetIron/sunsetIronfiredogSigh.png">
+            <img id="sunsetIronfiredogSmile" src="assets/cutscenes/characterImages/Firedog/skins/sunsetIron/sunsetIronfiredogSmile.png">
+            <!-- reddenShock images -->
+            <img id="reddenShockfiredogHappy" src="assets/cutscenes/characterImages/Firedog/skins/reddenShock/reddenShockfiredogHappy.png">
+            <img id="reddenShockfiredogUpset" src="assets/cutscenes/characterImages/Firedog/skins/reddenShock/reddenShockfiredogUpset.png">
+            <img id="reddenShockfiredogAngry" src="assets/cutscenes/characterImages/Firedog/skins/reddenShock/reddenShockfiredogAngry.png">
+            <img id="reddenShockfiredogPhew" src="assets/cutscenes/characterImages/Firedog/skins/reddenShock/reddenShockfiredogPhew.png">
+            <img id="reddenShockfiredogTired" src="assets/cutscenes/characterImages/Firedog/skins/reddenShock/reddenShockfiredogTired.png">
+            <img id="reddenShockfiredogHeadache" src="assets/cutscenes/characterImages/Firedog/skins/reddenShock/reddenShockfiredogHeadache.png">
+            <img id="reddenShockfiredogCry" src="assets/cutscenes/characterImages/Firedog/skins/reddenShock/reddenShockfiredogCry.png">
+            <img id="reddenShockfiredogCry2" src="assets/cutscenes/characterImages/Firedog/skins/reddenShock/reddenShockfiredogCry2.png">
+            <img id="reddenShockfiredogSad" src="assets/cutscenes/characterImages/Firedog/skins/reddenShock/reddenShockfiredogSad.png">
+            <img id="reddenShockfiredogNormal" src="assets/cutscenes/characterImages/Firedog/skins/reddenShock/reddenShockfiredogNormal.png">
+            <img id="reddenShockfiredogCurious" src="assets/cutscenes/characterImages/Firedog/skins/reddenShock/reddenShockfiredogCurious.png">
+            <img id="reddenShockfiredogSurprised" src="assets/cutscenes/characterImages/Firedog/skins/reddenShock/reddenShockfiredogSurprised.png">
+            <img id="reddenShockfiredogDiscomfort" src="assets/cutscenes/characterImages/Firedog/skins/reddenShock/reddenShockfiredogDiscomfort.png">
+            <img id="reddenShockfiredogSigh" src="assets/cutscenes/characterImages/Firedog/skins/reddenShock/reddenShockfiredogSigh.png">
+            <img id="reddenShockfiredogSmile" src="assets/cutscenes/characterImages/Firedog/skins/reddenShock/reddenShockfiredogSmile.png">
+            <!-- neonPink images -->
+            <img id="neonPinkfiredogHappy" src="assets/cutscenes/characterImages/Firedog/skins/neonPink/neonPinkfiredogHappy.png">
+            <img id="neonPinkfiredogUpset" src="assets/cutscenes/characterImages/Firedog/skins/neonPink/neonPinkfiredogUpset.png">
+            <img id="neonPinkfiredogAngry" src="assets/cutscenes/characterImages/Firedog/skins/neonPink/neonPinkfiredogAngry.png">
+            <img id="neonPinkfiredogPhew" src="assets/cutscenes/characterImages/Firedog/skins/neonPink/neonPinkfiredogPhew.png">
+            <img id="neonPinkfiredogTired" src="assets/cutscenes/characterImages/Firedog/skins/neonPink/neonPinkfiredogTired.png">
+            <img id="neonPinkfiredogHeadache" src="assets/cutscenes/characterImages/Firedog/skins/neonPink/neonPinkfiredogHeadache.png">
+            <img id="neonPinkfiredogCry" src="assets/cutscenes/characterImages/Firedog/skins/neonPink/neonPinkfiredogCry.png">
+            <img id="neonPinkfiredogCry2" src="assets/cutscenes/characterImages/Firedog/skins/neonPink/neonPinkfiredogCry2.png">
+            <img id="neonPinkfiredogSad" src="assets/cutscenes/characterImages/Firedog/skins/neonPink/neonPinkfiredogSad.png">
+            <img id="neonPinkfiredogNormal" src="assets/cutscenes/characterImages/Firedog/skins/neonPink/neonPinkfiredogNormal.png">
+            <img id="neonPinkfiredogCurious" src="assets/cutscenes/characterImages/Firedog/skins/neonPink/neonPinkfiredogCurious.png">
+            <img id="neonPinkfiredogSurprised" src="assets/cutscenes/characterImages/Firedog/skins/neonPink/neonPinkfiredogSurprised.png">
+            <img id="neonPinkfiredogDiscomfort" src="assets/cutscenes/characterImages/Firedog/skins/neonPink/neonPinkfiredogDiscomfort.png">
+            <img id="neonPinkfiredogSigh" src="assets/cutscenes/characterImages/Firedog/skins/neonPink/neonPinkfiredogSigh.png">
+            <img id="neonPinkfiredogSmile" src="assets/cutscenes/characterImages/Firedog/skins/neonPink/neonPinkfiredogSmile.png">
+            <!-- ghost images -->
+            <img id="ghostfiredogHappy" src="assets/cutscenes/characterImages/Firedog/skins/ghost/ghostfiredogHappy.png">
+            <img id="ghostfiredogUpset" src="assets/cutscenes/characterImages/Firedog/skins/ghost/ghostfiredogUpset.png">
+            <img id="ghostfiredogAngry" src="assets/cutscenes/characterImages/Firedog/skins/ghost/ghostfiredogAngry.png">
+            <img id="ghostfiredogPhew" src="assets/cutscenes/characterImages/Firedog/skins/ghost/ghostfiredogPhew.png">
+            <img id="ghostfiredogTired" src="assets/cutscenes/characterImages/Firedog/skins/ghost/ghostfiredogTired.png">
+            <img id="ghostfiredogHeadache" src="assets/cutscenes/characterImages/Firedog/skins/ghost/ghostfiredogHeadache.png">
+            <img id="ghostfiredogCry" src="assets/cutscenes/characterImages/Firedog/skins/ghost/ghostfiredogCry.png">
+            <img id="ghostfiredogCry2" src="assets/cutscenes/characterImages/Firedog/skins/ghost/ghostfiredogCry2.png">
+            <img id="ghostfiredogSad" src="assets/cutscenes/characterImages/Firedog/skins/ghost/ghostfiredogSad.png">
+            <img id="ghostfiredogNormal" src="assets/cutscenes/characterImages/Firedog/skins/ghost/ghostfiredogNormal.png">
+            <img id="ghostfiredogCurious" src="assets/cutscenes/characterImages/Firedog/skins/ghost/ghostfiredogCurious.png">
+            <img id="ghostfiredogSurprised" src="assets/cutscenes/characterImages/Firedog/skins/ghost/ghostfiredogSurprised.png">
+            <img id="ghostfiredogDiscomfort" src="assets/cutscenes/characterImages/Firedog/skins/ghost/ghostfiredogDiscomfort.png">
+            <img id="ghostfiredogSigh" src="assets/cutscenes/characterImages/Firedog/skins/ghost/ghostfiredogSigh.png">
+            <img id="ghostfiredogSmile" src="assets/cutscenes/characterImages/Firedog/skins/ghost/ghostfiredogSmile.png">
+            <!-- zombie images -->
+            <img id="zombiefiredogHappy" src="assets/cutscenes/characterImages/Firedog/skins/zombie/zombiefiredogHappy.png">
+            <img id="zombiefiredogUpset" src="assets/cutscenes/characterImages/Firedog/skins/zombie/zombiefiredogUpset.png">
+            <img id="zombiefiredogAngry" src="assets/cutscenes/characterImages/Firedog/skins/zombie/zombiefiredogAngry.png">
+            <img id="zombiefiredogPhew" src="assets/cutscenes/characterImages/Firedog/skins/zombie/zombiefiredogPhew.png">
+            <img id="zombiefiredogTired" src="assets/cutscenes/characterImages/Firedog/skins/zombie/zombiefiredogTired.png">
+            <img id="zombiefiredogHeadache" src="assets/cutscenes/characterImages/Firedog/skins/zombie/zombiefiredogHeadache.png">
+            <img id="zombiefiredogCry" src="assets/cutscenes/characterImages/Firedog/skins/zombie/zombiefiredogCry.png">
+            <img id="zombiefiredogCry2" src="assets/cutscenes/characterImages/Firedog/skins/zombie/zombiefiredogCry2.png">
+            <img id="zombiefiredogSad" src="assets/cutscenes/characterImages/Firedog/skins/zombie/zombiefiredogSad.png">
+            <img id="zombiefiredogNormal" src="assets/cutscenes/characterImages/Firedog/skins/zombie/zombiefiredogNormal.png">
+            <img id="zombiefiredogCurious" src="assets/cutscenes/characterImages/Firedog/skins/zombie/zombiefiredogCurious.png">
+            <img id="zombiefiredogSurprised" src="assets/cutscenes/characterImages/Firedog/skins/zombie/zombiefiredogSurprised.png">
+            <img id="zombiefiredogDiscomfort" src="assets/cutscenes/characterImages/Firedog/skins/zombie/zombiefiredogDiscomfort.png">
+            <img id="zombiefiredogSigh" src="assets/cutscenes/characterImages/Firedog/skins/zombie/zombiefiredogSigh.png">
+            <img id="zombiefiredogSmile" src="assets/cutscenes/characterImages/Firedog/skins/zombie/zombiefiredogSmile.png">
+            <!-- shark images -->
+            <img id="sharkfiredogHappy" src="assets/cutscenes/characterImages/Firedog/skins/shark/sharkfiredogHappy.png">
+            <img id="sharkfiredogUpset" src="assets/cutscenes/characterImages/Firedog/skins/shark/sharkfiredogUpset.png">
+            <img id="sharkfiredogAngry" src="assets/cutscenes/characterImages/Firedog/skins/shark/sharkfiredogAngry.png">
+            <img id="sharkfiredogPhew" src="assets/cutscenes/characterImages/Firedog/skins/shark/sharkfiredogPhew.png">
+            <img id="sharkfiredogTired" src="assets/cutscenes/characterImages/Firedog/skins/shark/sharkfiredogTired.png">
+            <img id="sharkfiredogHeadache" src="assets/cutscenes/characterImages/Firedog/skins/shark/sharkfiredogHeadache.png">
+            <img id="sharkfiredogCry" src="assets/cutscenes/characterImages/Firedog/skins/shark/sharkfiredogCry.png">
+            <img id="sharkfiredogCry2" src="assets/cutscenes/characterImages/Firedog/skins/shark/sharkfiredogCry2.png">
+            <img id="sharkfiredogSad" src="assets/cutscenes/characterImages/Firedog/skins/shark/sharkfiredogSad.png">
+            <img id="sharkfiredogNormal" src="assets/cutscenes/characterImages/Firedog/skins/shark/sharkfiredogNormal.png">
+            <img id="sharkfiredogCurious" src="assets/cutscenes/characterImages/Firedog/skins/shark/sharkfiredogCurious.png">
+            <img id="sharkfiredogSurprised" src="assets/cutscenes/characterImages/Firedog/skins/shark/sharkfiredogSurprised.png">
+            <img id="sharkfiredogDiscomfort" src="assets/cutscenes/characterImages/Firedog/skins/shark/sharkfiredogDiscomfort.png">
+            <img id="sharkfiredogSigh" src="assets/cutscenes/characterImages/Firedog/skins/shark/sharkfiredogSigh.png">
+            <img id="sharkfiredogSmile" src="assets/cutscenes/characterImages/Firedog/skins/shark/sharkfiredogSmile.png">
+            <!-- fox images -->
+            <img id="foxfiredogHappy" src="assets/cutscenes/characterImages/Firedog/skins/fox/foxfiredogHappy.png">
+            <img id="foxfiredogUpset" src="assets/cutscenes/characterImages/Firedog/skins/fox/foxfiredogUpset.png">
+            <img id="foxfiredogAngry" src="assets/cutscenes/characterImages/Firedog/skins/fox/foxfiredogAngry.png">
+            <img id="foxfiredogPhew" src="assets/cutscenes/characterImages/Firedog/skins/fox/foxfiredogPhew.png">
+            <img id="foxfiredogTired" src="assets/cutscenes/characterImages/Firedog/skins/fox/foxfiredogTired.png">
+            <img id="foxfiredogHeadache" src="assets/cutscenes/characterImages/Firedog/skins/fox/foxfiredogHeadache.png">
+            <img id="foxfiredogCry" src="assets/cutscenes/characterImages/Firedog/skins/fox/foxfiredogCry.png">
+            <img id="foxfiredogCry2" src="assets/cutscenes/characterImages/Firedog/skins/fox/foxfiredogCry2.png">
+            <img id="foxfiredogSad" src="assets/cutscenes/characterImages/Firedog/skins/fox/foxfiredogSad.png">
+            <img id="foxfiredogNormal" src="assets/cutscenes/characterImages/Firedog/skins/fox/foxfiredogNormal.png">
+            <img id="foxfiredogCurious" src="assets/cutscenes/characterImages/Firedog/skins/fox/foxfiredogCurious.png">
+            <img id="foxfiredogSurprised" src="assets/cutscenes/characterImages/Firedog/skins/fox/foxfiredogSurprised.png">
+            <img id="foxfiredogDiscomfort" src="assets/cutscenes/characterImages/Firedog/skins/fox/foxfiredogDiscomfort.png">
+            <img id="foxfiredogSigh" src="assets/cutscenes/characterImages/Firedog/skins/fox/foxfiredogSigh.png">
+            <img id="foxfiredogSmile" src="assets/cutscenes/characterImages/Firedog/skins/fox/foxfiredogSmile.png">
+            <!-- zebra images -->
+            <img id="zebrafiredogHappy" src="assets/cutscenes/characterImages/Firedog/skins/zebra/zebrafiredogHappy.png">
+            <img id="zebrafiredogUpset" src="assets/cutscenes/characterImages/Firedog/skins/zebra/zebrafiredogUpset.png">
+            <img id="zebrafiredogAngry" src="assets/cutscenes/characterImages/Firedog/skins/zebra/zebrafiredogAngry.png">
+            <img id="zebrafiredogPhew" src="assets/cutscenes/characterImages/Firedog/skins/zebra/zebrafiredogPhew.png">
+            <img id="zebrafiredogTired" src="assets/cutscenes/characterImages/Firedog/skins/zebra/zebrafiredogTired.png">
+            <img id="zebrafiredogHeadache" src="assets/cutscenes/characterImages/Firedog/skins/zebra/zebrafiredogHeadache.png">
+            <img id="zebrafiredogCry" src="assets/cutscenes/characterImages/Firedog/skins/zebra/zebrafiredogCry.png">
+            <img id="zebrafiredogCry2" src="assets/cutscenes/characterImages/Firedog/skins/zebra/zebrafiredogCry2.png">
+            <img id="zebrafiredogSad" src="assets/cutscenes/characterImages/Firedog/skins/zebra/zebrafiredogSad.png">
+            <img id="zebrafiredogNormal" src="assets/cutscenes/characterImages/Firedog/skins/zebra/zebrafiredogNormal.png">
+            <img id="zebrafiredogCurious" src="assets/cutscenes/characterImages/Firedog/skins/zebra/zebrafiredogCurious.png">
+            <img id="zebrafiredogSurprised" src="assets/cutscenes/characterImages/Firedog/skins/zebra/zebrafiredogSurprised.png">
+            <img id="zebrafiredogDiscomfort" src="assets/cutscenes/characterImages/Firedog/skins/zebra/zebrafiredogDiscomfort.png">
+            <img id="zebrafiredogSigh" src="assets/cutscenes/characterImages/Firedog/skins/zebra/zebrafiredogSigh.png">
+            <img id="zebrafiredogSmile" src="assets/cutscenes/characterImages/Firedog/skins/zebra/zebrafiredogSmile.png">
+            <!-- leopard images -->
+            <img id="leopardfiredogHappy" src="assets/cutscenes/characterImages/Firedog/skins/leopard/leopardfiredogHappy.png">
+            <img id="leopardfiredogUpset" src="assets/cutscenes/characterImages/Firedog/skins/leopard/leopardfiredogUpset.png">
+            <img id="leopardfiredogAngry" src="assets/cutscenes/characterImages/Firedog/skins/leopard/leopardfiredogAngry.png">
+            <img id="leopardfiredogPhew" src="assets/cutscenes/characterImages/Firedog/skins/leopard/leopardfiredogPhew.png">
+            <img id="leopardfiredogTired" src="assets/cutscenes/characterImages/Firedog/skins/leopard/leopardfiredogTired.png">
+            <img id="leopardfiredogHeadache" src="assets/cutscenes/characterImages/Firedog/skins/leopard/leopardfiredogHeadache.png">
+            <img id="leopardfiredogCry" src="assets/cutscenes/characterImages/Firedog/skins/leopard/leopardfiredogCry.png">
+            <img id="leopardfiredogCry2" src="assets/cutscenes/characterImages/Firedog/skins/leopard/leopardfiredogCry2.png">
+            <img id="leopardfiredogSad" src="assets/cutscenes/characterImages/Firedog/skins/leopard/leopardfiredogSad.png">
+            <img id="leopardfiredogNormal" src="assets/cutscenes/characterImages/Firedog/skins/leopard/leopardfiredogNormal.png">
+            <img id="leopardfiredogCurious" src="assets/cutscenes/characterImages/Firedog/skins/leopard/leopardfiredogCurious.png">
+            <img id="leopardfiredogSurprised" src="assets/cutscenes/characterImages/Firedog/skins/leopard/leopardfiredogSurprised.png">
+            <img id="leopardfiredogDiscomfort" src="assets/cutscenes/characterImages/Firedog/skins/leopard/leopardfiredogDiscomfort.png">
+            <img id="leopardfiredogSigh" src="assets/cutscenes/characterImages/Firedog/skins/leopard/leopardfiredogSigh.png">
+            <img id="leopardfiredogSmile" src="assets/cutscenes/characterImages/Firedog/skins/leopard/leopardfiredogSmile.png">
+            <!-- tiger images -->
+            <img id="tigerfiredogHappy" src="assets/cutscenes/characterImages/Firedog/skins/tiger/tigerfiredogHappy.png">
+            <img id="tigerfiredogUpset" src="assets/cutscenes/characterImages/Firedog/skins/tiger/tigerfiredogUpset.png">
+            <img id="tigerfiredogAngry" src="assets/cutscenes/characterImages/Firedog/skins/tiger/tigerfiredogAngry.png">
+            <img id="tigerfiredogPhew" src="assets/cutscenes/characterImages/Firedog/skins/tiger/tigerfiredogPhew.png">
+            <img id="tigerfiredogTired" src="assets/cutscenes/characterImages/Firedog/skins/tiger/tigerfiredogTired.png">
+            <img id="tigerfiredogHeadache" src="assets/cutscenes/characterImages/Firedog/skins/tiger/tigerfiredogHeadache.png">
+            <img id="tigerfiredogCry" src="assets/cutscenes/characterImages/Firedog/skins/tiger/tigerfiredogCry.png">
+            <img id="tigerfiredogCry2" src="assets/cutscenes/characterImages/Firedog/skins/tiger/tigerfiredogCry2.png">
+            <img id="tigerfiredogSad" src="assets/cutscenes/characterImages/Firedog/skins/tiger/tigerfiredogSad.png">
+            <img id="tigerfiredogNormal" src="assets/cutscenes/characterImages/Firedog/skins/tiger/tigerfiredogNormal.png">
+            <img id="tigerfiredogCurious" src="assets/cutscenes/characterImages/Firedog/skins/tiger/tigerfiredogCurious.png">
+            <img id="tigerfiredogSurprised" src="assets/cutscenes/characterImages/Firedog/skins/tiger/tigerfiredogSurprised.png">
+            <img id="tigerfiredogDiscomfort" src="assets/cutscenes/characterImages/Firedog/skins/tiger/tigerfiredogDiscomfort.png">
+            <img id="tigerfiredogSigh" src="assets/cutscenes/characterImages/Firedog/skins/tiger/tigerfiredogSigh.png">
+            <img id="tigerfiredogSmile" src="assets/cutscenes/characterImages/Firedog/skins/tiger/tigerfiredogSmile.png">
+            <!-- iceBreaker images -->
+            <img id="iceBreakerfiredogHappy" src="assets/cutscenes/characterImages/Firedog/skins/iceBreaker/iceBreakerfiredogHappy.png">
+            <img id="iceBreakerfiredogUpset" src="assets/cutscenes/characterImages/Firedog/skins/iceBreaker/iceBreakerfiredogUpset.png">
+            <img id="iceBreakerfiredogAngry" src="assets/cutscenes/characterImages/Firedog/skins/iceBreaker/iceBreakerfiredogAngry.png">
+            <img id="iceBreakerfiredogPhew" src="assets/cutscenes/characterImages/Firedog/skins/iceBreaker/iceBreakerfiredogPhew.png">
+            <img id="iceBreakerfiredogTired" src="assets/cutscenes/characterImages/Firedog/skins/iceBreaker/iceBreakerfiredogTired.png">
+            <img id="iceBreakerfiredogHeadache" src="assets/cutscenes/characterImages/Firedog/skins/iceBreaker/iceBreakerfiredogHeadache.png">
+            <img id="iceBreakerfiredogCry" src="assets/cutscenes/characterImages/Firedog/skins/iceBreaker/iceBreakerfiredogCry.png">
+            <img id="iceBreakerfiredogCry2" src="assets/cutscenes/characterImages/Firedog/skins/iceBreaker/iceBreakerfiredogCry2.png">
+            <img id="iceBreakerfiredogSad" src="assets/cutscenes/characterImages/Firedog/skins/iceBreaker/iceBreakerfiredogSad.png">
+            <img id="iceBreakerfiredogNormal" src="assets/cutscenes/characterImages/Firedog/skins/iceBreaker/iceBreakerfiredogNormal.png">
+            <img id="iceBreakerfiredogCurious" src="assets/cutscenes/characterImages/Firedog/skins/iceBreaker/iceBreakerfiredogCurious.png">
+            <img id="iceBreakerfiredogSurprised" src="assets/cutscenes/characterImages/Firedog/skins/iceBreaker/iceBreakerfiredogSurprised.png">
+            <img id="iceBreakerfiredogDiscomfort" src="assets/cutscenes/characterImages/Firedog/skins/iceBreaker/iceBreakerfiredogDiscomfort.png">
+            <img id="iceBreakerfiredogSigh" src="assets/cutscenes/characterImages/Firedog/skins/iceBreaker/iceBreakerfiredogSigh.png">
+            <img id="iceBreakerfiredogSmile" src="assets/cutscenes/characterImages/Firedog/skins/iceBreaker/iceBreakerfiredogSmile.png">
+            <!-- infernal images -->
+            <img id="infernalfiredogHappy" src="assets/cutscenes/characterImages/Firedog/skins/infernal/infernalfiredogHappy.png">
+            <img id="infernalfiredogUpset" src="assets/cutscenes/characterImages/Firedog/skins/infernal/infernalfiredogUpset.png">
+            <img id="infernalfiredogAngry" src="assets/cutscenes/characterImages/Firedog/skins/infernal/infernalfiredogAngry.png">
+            <img id="infernalfiredogPhew" src="assets/cutscenes/characterImages/Firedog/skins/infernal/infernalfiredogPhew.png">
+            <img id="infernalfiredogTired" src="assets/cutscenes/characterImages/Firedog/skins/infernal/infernalfiredogTired.png">
+            <img id="infernalfiredogHeadache" src="assets/cutscenes/characterImages/Firedog/skins/infernal/infernalfiredogHeadache.png">
+            <img id="infernalfiredogCry" src="assets/cutscenes/characterImages/Firedog/skins/infernal/infernalfiredogCry.png">
+            <img id="infernalfiredogCry2" src="assets/cutscenes/characterImages/Firedog/skins/infernal/infernalfiredogCry2.png">
+            <img id="infernalfiredogSad" src="assets/cutscenes/characterImages/Firedog/skins/infernal/infernalfiredogSad.png">
+            <img id="infernalfiredogNormal" src="assets/cutscenes/characterImages/Firedog/skins/infernal/infernalfiredogNormal.png">
+            <img id="infernalfiredogCurious" src="assets/cutscenes/characterImages/Firedog/skins/infernal/infernalfiredogCurious.png">
+            <img id="infernalfiredogSurprised" src="assets/cutscenes/characterImages/Firedog/skins/infernal/infernalfiredogSurprised.png">
+            <img id="infernalfiredogDiscomfort" src="assets/cutscenes/characterImages/Firedog/skins/infernal/infernalfiredogDiscomfort.png">
+            <img id="infernalfiredogSigh" src="assets/cutscenes/characterImages/Firedog/skins/infernal/infernalfiredogSigh.png">
+            <img id="infernalfiredogSmile" src="assets/cutscenes/characterImages/Firedog/skins/infernal/infernalfiredogSmile.png">
+            <!-- galaxy images -->
+            <img id="galaxyfiredogHappy" src="assets/cutscenes/characterImages/Firedog/skins/galaxy/galaxyfiredogHappy.png">
+            <img id="galaxyfiredogUpset" src="assets/cutscenes/characterImages/Firedog/skins/galaxy/galaxyfiredogUpset.png">
+            <img id="galaxyfiredogAngry" src="assets/cutscenes/characterImages/Firedog/skins/galaxy/galaxyfiredogAngry.png">
+            <img id="galaxyfiredogPhew" src="assets/cutscenes/characterImages/Firedog/skins/galaxy/galaxyfiredogPhew.png">
+            <img id="galaxyfiredogTired" src="assets/cutscenes/characterImages/Firedog/skins/galaxy/galaxyfiredogTired.png">
+            <img id="galaxyfiredogHeadache" src="assets/cutscenes/characterImages/Firedog/skins/galaxy/galaxyfiredogHeadache.png">
+            <img id="galaxyfiredogCry" src="assets/cutscenes/characterImages/Firedog/skins/galaxy/galaxyfiredogCry.png">
+            <img id="galaxyfiredogCry2" src="assets/cutscenes/characterImages/Firedog/skins/galaxy/galaxyfiredogCry2.png">
+            <img id="galaxyfiredogSad" src="assets/cutscenes/characterImages/Firedog/skins/galaxy/galaxyfiredogSad.png">
+            <img id="galaxyfiredogNormal" src="assets/cutscenes/characterImages/Firedog/skins/galaxy/galaxyfiredogNormal.png">
+            <img id="galaxyfiredogCurious" src="assets/cutscenes/characterImages/Firedog/skins/galaxy/galaxyfiredogCurious.png">
+            <img id="galaxyfiredogSurprised" src="assets/cutscenes/characterImages/Firedog/skins/galaxy/galaxyfiredogSurprised.png">
+            <img id="galaxyfiredogDiscomfort" src="assets/cutscenes/characterImages/Firedog/skins/galaxy/galaxyfiredogDiscomfort.png">
+            <img id="galaxyfiredogSigh" src="assets/cutscenes/characterImages/Firedog/skins/galaxy/galaxyfiredogSigh.png">
+            <img id="galaxyfiredogSmile" src="assets/cutscenes/characterImages/Firedog/skins/galaxy/galaxyfiredogSmile.png">
+            <!-- outfit skins -->
+                <!-- head -->
+                <img id="cutsceneUnicornHornOutfit" src="assets/cutscenes/characterImages/Firedog/outfits/cutsceneUnicornHornOutfit.png">
+                <img id="cutsceneHatOutfit" src="assets/cutscenes/characterImages/Firedog/outfits/cutsceneHatOutfit.png">
+                <img id="cutsceneFlowerOutfit" src="assets/cutscenes/characterImages/Firedog/outfits/cutsceneFlowerOutfit.png">
+                <img id="cutsceneFrogCrownOutfit" src="assets/cutscenes/characterImages/Firedog/outfits/cutsceneFrogCrownOutfit.png">
+                <img id="cutsceneCowboyHatOutfit" src="assets/cutscenes/characterImages/Firedog/outfits/cutsceneCowboyHatOutfit.png">
+                <img id="cutsceneBandanaOutfit" src="assets/cutscenes/characterImages/Firedog/outfits/cutsceneBandanaOutfit.png">
+                <img id="cutsceneCatEarsOutfit" src="assets/cutscenes/characterImages/Firedog/outfits/cutsceneCatEarsOutfit.png">
+                <img id="cutsceneDevilHornsOutfit" src="assets/cutscenes/characterImages/Firedog/outfits/cutsceneDevilHornsOutfit.png">
+                <img id="cutsceneKingsCrownOutfit" src="assets/cutscenes/characterImages/Firedog/outfits/cutsceneKingsCrownOutfit.png">
+                <img id="cutsceneVikingHelmetOutfit" src="assets/cutscenes/characterImages/Firedog/outfits/cutsceneVikingHelmetOutfit.png">
+                <img id="cutsceneClownWigOutfit" src="assets/cutscenes/characterImages/Firedog/outfits/cutsceneClownWigOutfit.png">
+                <!-- neck -->
+                <img id="cutsceneHawaiianNecklaceOutfit" src="assets/cutscenes/characterImages/Firedog/outfits/cutsceneHawaiianNecklaceOutfit.png">
+                <img id="cutsceneNecktieOutfit" src="assets/cutscenes/characterImages/Firedog/outfits/cutsceneNecktieOutfit.png">
+                <img id="cutsceneBowtieOutfit" src="assets/cutscenes/characterImages/Firedog/outfits/cutsceneBowtieOutfit.png">
+                <img id="cutsceneScarfOutfit" src="assets/cutscenes/characterImages/Firedog/outfits/cutsceneScarfOutfit.png">
+                <img id="cutsceneNeckerchiefOutfit" src="assets/cutscenes/characterImages/Firedog/outfits/cutsceneNeckerchiefOutfit.png">
+                <img id="cutscenePearlOutfit" src="assets/cutscenes/characterImages/Firedog/outfits/cutscenePearlOutfit.png">
+                <img id="cutsceneCubanChainOutfit" src="assets/cutscenes/characterImages/Firedog/outfits/cutsceneCubanChainOutfit.png">
+                <img id="cutsceneChampionMedalOutfit" src="assets/cutscenes/characterImages/Firedog/outfits/cutsceneChampionMedalOutfit.png">
+                <img id="cutsceneSpikeChokerOutfit" src="assets/cutscenes/characterImages/Firedog/outfits/cutsceneSpikeChokerOutfit.png">
+                <!-- eyes -->
+                <img id="cutsceneRoundGlassesOutfit" src="assets/cutscenes/characterImages/Firedog/outfits/cutsceneRoundGlassesOutfit.png">
+                <img id="cutsceneWayfarerSunglassesOutfit" src="assets/cutscenes/characterImages/Firedog/outfits/cutsceneWayfarerSunglassesOutfit.png">
+                <img id="cutsceneLeopardPrintSunglassesOutfit" src="assets/cutscenes/characterImages/Firedog/outfits/cutsceneLeopardPrintSunglassesOutfit.png">
+                <img id="cutscenePirateEyePatchOutfit" src="assets/cutscenes/characterImages/Firedog/outfits/cutscenePirateEyePatchOutfit.png">
+                <img id="cutsceneGlasses3dOutfit" src="assets/cutscenes/characterImages/Firedog/outfits/cutsceneGlasses3dOutfit.png">
+                <img id="cutsceneThugSunglassesOutfit" src="assets/cutscenes/characterImages/Firedog/outfits/cutsceneThugSunglassesOutfit.png">
+                <!-- nose -->
+                <img id="cutsceneBullRingOutfit" src="assets/cutscenes/characterImages/Firedog/outfits/cutsceneBullRingOutfit.png">
+                <img id="cutsceneCatWhiskersOutfit" src="assets/cutscenes/characterImages/Firedog/outfits/cutsceneCatWhiskersOutfit.png">
+                <img id="cutsceneClownNoseOutfit" src="assets/cutscenes/characterImages/Firedog/outfits/cutsceneClownNoseOutfit.png">
+                <img id="cutsceneMustacheOutfit" src="assets/cutscenes/characterImages/Firedog/outfits/cutsceneMustacheOutfit.png">
+            <!-- layers -->
+            <img id="angryIcon" src="assets/cutscenes/characterImages/Firedog/angryIcon.png">
+            <img id="exclamationMark" src="assets/cutscenes/characterImages/Firedog/exclamationMark.png">
+            <img id="questionMark" src="assets/cutscenes/characterImages/Firedog/questionMark.png">
+            <img id="exclamationAndQuestionMark" src="assets/cutscenes/characterImages/Firedog/exclamationAndQuestionMark.png">
+            <img id="phewAir" src="assets/cutscenes/characterImages/Firedog/phewAir.png">
+            <img id="sighSweatDrop" src="assets/cutscenes/characterImages/Firedog/sighSweatDrop.png">
+            <img id="sweatDrop" src="assets/cutscenes/characterImages/Firedog/sweatDrop.png">
+            <img id="yellowLines" src="assets/cutscenes/characterImages/Firedog/yellowLines.png">
+        <!-- galadon images -->
+        <img id="galadonNormal" src="assets/cutscenes/characterImages/Galadon/galadonNormal.png">
+        <img id="galadonSad" src="assets/cutscenes/characterImages/Galadon/galadonSad.png">
+        <img id="galadonAmazed" src="assets/cutscenes/characterImages/Galadon/galadonAmazed.png">
+        <img id="galadonHurt" src="assets/cutscenes/characterImages/Galadon/galadonHurt.png">
+        <img id="galadonScaredHurt" src="assets/cutscenes/characterImages/Galadon/galadonScaredHurt.png">
+        <img id="galadonOh" src="assets/cutscenes/characterImages/Galadon/galadonOh.png">
+        <img id="galadonSurprised" src="assets/cutscenes/characterImages/Galadon/galadonSurprised.png">
+        <img id="galadonScared" src="assets/cutscenes/characterImages/Galadon/galadonScared.png">
+        <!-- nysera images -->
+        <img id="nyseraExplaining" src="assets/cutscenes/characterImages/Nysera/nyseraExplaining.png">
+        <img id="nyseraExplaining2" src="assets/cutscenes/characterImages/Nysera/nyseraExplaining2.png">
+        <img id="nyseraHandUp" src="assets/cutscenes/characterImages/Nysera/nyseraHandUp.png">
+        <img id="nyseraLaugh" src="assets/cutscenes/characterImages/Nysera/nyseraLaugh.png">
+        <img id="nyseraNormal" src="assets/cutscenes/characterImages/Nysera/nyseraNormal.png">
+        <img id="nyseraNormalBlur" src="assets/cutscenes/characterImages/Nysera/nyseraNormalBlur.png">
+        <img id="nyseraScared" src="assets/cutscenes/characterImages/Nysera/nyseraScared.png">
+        <img id="nyseraSurprised" src="assets/cutscenes/characterImages/Nysera/nyseraSurprised.png">
+        <!-- valdorin images -->
+        <img id="valdorinCrossedArms" src="assets/cutscenes/characterImages/Valdorin/valdorinCrossedArms.png">
+        <img id="valdorinFistUp" src="assets/cutscenes/characterImages/Valdorin/valdorinFistUp.png">
+        <img id="valdorinNormal" src="assets/cutscenes/characterImages/Valdorin/valdorinNormal.png">
+        <img id="valdorinSurprised" src="assets/cutscenes/characterImages/Valdorin/valdorinSurprised.png">
+        <img id="valdorinTalking" src="assets/cutscenes/characterImages/Valdorin/valdorinTalking.png">
+        <!-- duskmaw images -->
+        <img id="duskmawLaugh" src="assets/cutscenes/characterImages/Duskmaw/duskmawLaugh.png">
+        <img id="duskmawLiftingHat" src="assets/cutscenes/characterImages/Duskmaw/duskmawLiftingHat.png">
+        <img id="duskmawLiftingHat2" src="assets/cutscenes/characterImages/Duskmaw/duskmawLiftingHat2.png">
+        <img id="duskmawNormal" src="assets/cutscenes/characterImages/Duskmaw/duskmawNormal.png">
+        <!-- zephyrion images -->
+        <img id="zephyrionDistraught" src="assets/cutscenes/characterImages/Zephyrion/zephyrionDistraught.png">
+        <img id="zephyrionEyesClosed" src="assets/cutscenes/characterImages/Zephyrion/zephyrionEyesClosed.png">
+        <img id="zephyrionHappy" src="assets/cutscenes/characterImages/Zephyrion/zephyrionHappy.png">
+        <img id="zephyrionNormal" src="assets/cutscenes/characterImages/Zephyrion/zephyrionNormal.png">
+        <img id="zephyrionTerrified" src="assets/cutscenes/characterImages/Zephyrion/zephyrionTerrified.png">
+        <img id="zephyrionCastingSpell" src="assets/cutscenes/characterImages/Zephyrion/zephyrionCastingSpell.png">
+        <img id="zephyrionStrugglingSpell" src="assets/cutscenes/characterImages/Zephyrion/zephyrionStrugglingSpell.png">
+        <img id="zephyrionExhausted" src="assets/cutscenes/characterImages/Zephyrion/zephyrionExhausted.png">
+        <!-- craggle images -->
+        <img id="craggleNormal" src="assets/cutscenes/characterImages/Craggle/craggleNormal.png">
+        <img id="craggleCountingRocks" src="assets/cutscenes/characterImages/Craggle/craggleCountingRocks.png">
+        <img id="craggleSurprised" src="assets/cutscenes/characterImages/Craggle/craggleSurprised.png">
+        <img id="craggleUpset" src="assets/cutscenes/characterImages/Craggle/craggleUpset.png">
+        <img id="craggleHappy" src="assets/cutscenes/characterImages/Craggle/craggleHappy.png">
+        <!-- aurellia images -->
+        <img id="aurelliaHappy" src="assets/cutscenes/characterImages/Aurellia/aurelliaHappy.png">
+        <img id="aurelliaSad" src="assets/cutscenes/characterImages/Aurellia/aurelliaSad.png">
+        <img id="aurelliaSmile" src="assets/cutscenes/characterImages/Aurellia/aurelliaSmile.png">
+        <img id="aurelliaTalking" src="assets/cutscenes/characterImages/Aurellia/aurelliaTalking.png">
+        <img id="aurelliaSurprised" src="assets/cutscenes/characterImages/Aurellia/aurelliaSurprised.png">
+        <img id="aurelliaWorried" src="assets/cutscenes/characterImages/Aurellia/aurelliaWorried.png">
+        <!-- orialis images -->
+        <img id="orialisHappy" src="assets/cutscenes/characterImages/Orialis/orialisHappy.png">
+        <img id="orialisSad" src="assets/cutscenes/characterImages/Orialis/orialisSad.png">
+        <img id="orialisSurprised" src="assets/cutscenes/characterImages/Orialis/orialisSurprised.png">
+        <img id="orialisTalking" src="assets/cutscenes/characterImages/Orialis/orialisTalking.png">
+        <img id="orialisTear" src="assets/cutscenes/characterImages/Orialis/orialisTear.png">
+        <img id="orialisWorried" src="assets/cutscenes/characterImages/Orialis/orialisWorried.png">
+        <!-- orelian images -->
+        <img id="orelianHappy" src="assets/cutscenes/characterImages/Orelian/orelianHappy.png">
+        <img id="orelianHurt" src="assets/cutscenes/characterImages/Orelian/orelianHurt.png">
+        <img id="orelianSurprised" src="assets/cutscenes/characterImages/Orelian/orelianSurprised.png">
+        <img id="orelianTalking" src="assets/cutscenes/characterImages/Orelian/orelianTalking.png">
+        <img id="orelianWorried" src="assets/cutscenes/characterImages/Orelian/orelianWorried.png">
+        <!-- penguini images -->
+        <img id="penguiniBatLaugh" src="assets/cutscenes/characterImages/Penguini/penguiniBatLaugh.png">
+        <img id="penguiniBatTalkNormal" src="assets/cutscenes/characterImages/Penguini/penguiniBatTalkNormal.png">
+        <img id="penguiniBatUp" src="assets/cutscenes/characterImages/Penguini/penguiniBatUp.png">
+        <img id="penguiniGunLaugh" src="assets/cutscenes/characterImages/Penguini/penguiniGunLaugh.png">
+        <img id="penguiniGunTalkNormal" src="assets/cutscenes/characterImages/Penguini/penguiniGunTalkNormal.png">
+        <img id="penguiniGunUp" src="assets/cutscenes/characterImages/Penguini/penguiniGunUp.png">
+    <!-- border images -->
+    <img id="blueBackground" src="assets/cutscenes/borderImages/blueBackground.png">
+    <img id="darkBlueBackground" src="assets/cutscenes/borderImages/darkBlueBackground.png">
+    <img id="greenBackground" src="assets/cutscenes/borderImages/greenBackground.png">
+    <img id="redBackground" src="assets/cutscenes/borderImages/redBackground.png">
+    <img id="yellowBackground" src="assets/cutscenes/borderImages/yellowBackground.png">
+        <!-- penguin -->
+        <img id="penguiniBatLaughBorder" src="assets/cutscenes/borderImages/Penguini/penguiniBatLaughBorder.png">
+        <img id="penguiniBatTalkNormalBorder" src="assets/cutscenes/borderImages/Penguini/penguiniBatTalkNormalBorder.png">
+        <img id="penguiniBatUpBorder" src="assets/cutscenes/borderImages/Penguini/penguiniBatUpBorder.png">
+        <img id="penguiniGunLaughBorder" src="assets/cutscenes/borderImages/Penguini/penguiniGunLaughBorder.png">
+        <img id="penguiniGunTalkNormalBorder" src="assets/cutscenes/borderImages/Penguini/penguiniGunTalkNormalBorder.png">
+        <img id="penguiniGunUpBorder" src="assets/cutscenes/borderImages/Penguini/penguiniGunUpBorder.png">
+        <img id="penguiniOnFloorBorder" src="assets/cutscenes/borderImages/Penguini/penguiniOnFloorBorder.png">
+        <!-- elyvorg -->
+        <img id="elyvorgBorder" src="assets/cutscenes/borderImages/Elyvorg/elyvorgBorder.png">
+        <img id="elyvorgTokenBorder" src="assets/cutscenes/borderImages/Elyvorg/elyvorgTokenBorder.png">
+        <!-- glacikal -->
+        <img id="glacikalBorder" src="assets/cutscenes/borderImages/Glacikal/glacikalBorder.png">
+        <!-- ntharax -->
+        <img id="ntharaxNormalBorder" src="assets/cutscenes/borderImages/NTharax/ntharaxNormalBorder.png">
+        <img id="ntharaxHurtBorder" src="assets/cutscenes/borderImages/NTharax/ntharaxHurtBorder.png">
+<script type="module" src="main.js"></script>
+</body>
+
+</html>

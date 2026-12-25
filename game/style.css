@@ -1,0 +1,100 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    cursor: url('./assets/cursor.png'), auto;
+}
+
+body {
+    background-color: black;
+}
+
+#loading-screen {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 100vw;
+    max-width: calc(100vh * 1920 / 689);
+    max-height: 100vh;
+    aspect-ratio: 1920 / 689;
+    background: url('./assets/menu/mainmenubackground.png') center / cover no-repeat;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+    overflow: hidden;
+    container-type: inline-size;
+    user-select: none;
+}
+
+#loading-sprite {
+    width: 5.2cqw;
+    height: 4.8cqw;
+    margin-bottom: 0.8cqw;
+}
+
+#loading-text {
+    font-family: 'Love Ya Like A Sister', cursive;
+    color: #ffffff;
+    font-size: 1.67cqw;
+    letter-spacing: 0.3cqw;
+    text-indent: 0.3cqw;
+    margin-bottom: 0.4cqw;
+    text-shadow: 2px 2px 0px black;
+}
+
+#loading-text::after {
+    content: "";
+    display: inline-block;
+    width: 1.5ch;
+    text-align: left;
+    animation: loading-dots 1.2s steps(3, end) infinite;
+}
+
+@keyframes loading-dots {
+    0%   { content: "."; }
+    33%  { content: ".."; }
+    66%  { content: "..."; }
+    100% { content: "."; }
+}
+
+#loading-bar-container {
+    width: 16.67cqw;
+    height: 1.04cqw;
+    border: 0.1cqw solid #ffffff;
+    overflow: hidden;
+    background-color: #000000;
+}
+
+#loading-bar {
+    width: 0%;
+    height: 100%;
+    background-color: #ffffff;
+    transition: width 0.15s ease-out;
+}
+
+#loading-percent {
+    font-family: 'Love Ya Like A Sister', cursive;
+    color: #ffffff;
+    font-size: 0.94cqw;
+    margin-top: 0.5cqw;
+    text-shadow: 2px 2px 0px black;
+}
+
+#canvas1 {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 100vw;
+    height: calc(100vw * 689 / 1920);
+    max-height: 100vh;
+    max-width: calc(100vh * 1920 / 689);
+    font-family: 'Love Ya Like A Sister', cursive;
+}
+
+img {
+    display: none;
+}
